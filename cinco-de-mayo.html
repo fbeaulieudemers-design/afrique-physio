@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinco de Mayo · Dossier documentaire</title>
+<meta name="claude:search" content="Dossier documentaire en français sur le Cinco de Mayo, qui commémore la victoire mexicaine de Puebla en 1862 et se fête surtout aux États-Unis. Reportage à lire sur un décor de bandes colorées de sarape, de forts et de fanions, avec photos, vidéos et sources.">
+<style>
+:root{--bg:#fffaf0;--ink:#1f2937;--soft:#4b5563;--accent:#be123c;--dark:#0f3d3e;--gold:#facc15}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.7 Georgia,"Times New Roman",serif}
+h1,h2,h3,.sans{font-family:"Trebuchet MS","Lucida Grande",Verdana,sans-serif;line-height:1.1;margin:0}
+a{color:var(--accent)}
+.col{max-width:720px;margin:0 auto;padding:0 22px}
+.kicker{font:700 13px/1 "Trebuchet MS",Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:linear-gradient(180deg,#0ea5a5 0%,#38bdf8 35%,#fde68a 70%,#fb923c 100%)}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:30% 0 0 0;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.55) 55%,rgba(0,0,0,.78))}
+.hero .txt{position:relative;z-index:2;padding:0 22px 9vh;max-width:980px;margin:0 auto;width:100%}
+.hero h1{font-size:clamp(46px,10vw,120px);letter-spacing:-.02em;text-shadow:0 4px 30px rgba(0,0,0,.55)}
+.hero p{font:400 clamp(19px,2.6vw,26px)/1.4 "Trebuchet MS",Arial,sans-serif;max-width:660px;margin:.5em 0 0;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.hero .kicker{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+article p{margin:0 0 1.25em}
+.lead{font-size:23px;line-height:1.55;margin-top:56px}
+.lead::first-letter{float:left;font:700 86px/.8 "Trebuchet MS","Lucida Grande",Verdana,sans-serif;color:var(--accent);padding:8px 12px 0 0}
+.note{font:15px/1.5 "Trebuchet MS",Arial,sans-serif;color:var(--soft);border-left:4px solid var(--gold);padding:4px 0 4px 14px;margin:28px 0}
+.band{position:relative;color:#fff;padding:120px 22px;margin:70px 0;overflow:hidden;background-size:cover;background-position:center}
+.band h2{font-size:clamp(34px,6vw,64px);max-width:900px;margin:0 auto;position:relative;text-shadow:0 3px 22px rgba(0,0,0,.5)}
+.band p{font:400 21px/1.5 "Trebuchet MS",Arial,sans-serif;max-width:900px;margin:18px auto 0;position:relative;opacity:.95;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.band .big{position:absolute;right:-2vw;bottom:-6vw;font:700 clamp(150px,28vw,400px)/.8 "Trebuchet MS","Lucida Grande",Verdana,sans-serif;opacity:.12;letter-spacing:-.04em;white-space:nowrap}
+.band .pat{position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 10px,transparent 10px 26px,rgba(0,0,0,.12) 26px 34px,transparent 34px 60px)}
+.band .cred{position:absolute;left:12px;bottom:8px;font:12px/1.2 Arial,sans-serif;opacity:.8;margin:0;max-width:none}
+.band .cred a{color:#fff}
+.band.ph .pat,.band.ph .big{display:none}
+.dark{background:var(--dark);color:#e9edf5;padding:80px 0 90px;margin-top:80px;font-family:"Trebuchet MS",Arial,sans-serif}
+.dark h2{color:#fff;font-size:clamp(30px,5vw,48px);margin-bottom:10px}
+.dark .wide{max-width:1100px;margin:0 auto;padding:0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:26px}
+.tile{display:block;text-decoration:none;color:#fff;border-radius:18px;padding:26px 22px 22px;min-height:170px;position:relative;overflow:hidden;transition:transform .2s;background:linear-gradient(140deg,var(--accent),rgba(0,0,0,.55)),var(--accent)}
+.tile:nth-child(even){background:linear-gradient(140deg,rgba(255,255,255,.14),rgba(255,255,255,.04))}
+.tile:hover{transform:translateY(-4px)}
+.tile b{display:block;font-size:22px;line-height:1.2}
+.tile span{display:block;font-size:16px;opacity:.9;margin-top:8px}
+.tile i{position:absolute;right:18px;bottom:14px;font-style:normal;font-weight:700;color:var(--gold)}
+.how{background:rgba(255,255,255,.08);border-radius:14px;padding:16px 20px;margin-top:22px;font-size:17px}
+#mur{columns:3 260px;column-gap:14px;margin-top:26px}
+#mur button{display:block;width:100%;margin:0 0 14px;padding:0;border:0;border-radius:14px;overflow:hidden;background:#000;cursor:zoom-in;break-inside:avoid;position:relative}
+#mur img{display:block;width:100%;height:auto;transition:transform .3s}
+#mur button:hover img{transform:scale(1.04)}
+#mur small{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;font:12px/1.25 Arial,sans-serif;color:#fff;text-align:left;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.8))}
+#box{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:50;padding:18px}
+#box.on{display:flex}
+#box img{max-width:96vw;max-height:78vh;border-radius:8px}
+#box p{color:#fff;font:15px/1.4 "Trebuchet MS",Arial,sans-serif;text-align:center;max-width:820px}
+#box a{color:var(--gold)}
+#box button{position:absolute;top:14px;right:18px;font:700 18px Arial;padding:8px 14px;border-radius:10px;border:0;cursor:pointer}
+#sources{padding:60px 0 80px;font-family:"Trebuchet MS",Arial,sans-serif}
+#sources h2{font-size:30px;color:var(--dark)}
+#sources li{margin:.55em 0;font-size:16px;line-height:1.45}
+.bn{animation:wave 3s ease-in-out infinite alternate;transform-origin:top center;transform-box:fill-box}@keyframes wave{from{transform:skewX(-4deg)}to{transform:skewX(4deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<circle cx="260" cy="230" r="90" fill="#fff7c2"/>
+<path d="M0 60Q720 150 1440 60" stroke="#fff" stroke-width="3" fill="none"/>
+<g class="bn"><path d="M80 72l50 90 50-84z" fill="#16a34a"/><path d="M240 88l50 90 50-80z" fill="#fff"/><path d="M400 100l50 90 50-78z" fill="#dc2626"/><path d="M560 108l50 90 50-76z" fill="#facc15"/><path d="M720 110l50 90 50-76z" fill="#db2777"/><path d="M880 106l50 90 50-80z" fill="#16a34a"/><path d="M1040 96l50 90 50-84z" fill="#fff"/><path d="M1200 84l50 90 50-90z" fill="#dc2626"/></g>
+<path d="M0 640Q260 520 520 560Q700 430 900 520Q1160 480 1440 600V900H0Z" fill="#92400e"/>
+<g fill="#78350f"><rect x="640" y="440" width="170" height="70"/><rect x="640" y="424" width="24" height="20"/><rect x="688" y="424" width="24" height="20"/><rect x="738" y="424" width="24" height="20"/><rect x="786" y="424" width="24" height="20"/><rect x="718" y="360" width="6" height="70"/></g>
+<path d="M724 362h50l-12 14 12 14h-50z" fill="#16a34a"/>
+<g>
+<path d="M0 720h1440v36H0z" fill="#be123c"/><path d="M0 756h1440v24H0z" fill="#facc15"/><path d="M0 780h1440v36H0z" fill="#0ea5a5"/><path d="M0 816h1440v24H0z" fill="#fff"/><path d="M0 840h1440v60H0z" fill="#16a34a"/>
+</g>
+<g fill="#166534"><rect x="1130" y="520" width="34" height="200" rx="17"/><rect x="1086" y="580" width="30" height="80" rx="15"/><rect x="1086" y="640" width="60" height="24" rx="12"/><rect x="1178" y="560" width="30" height="80" rx="15"/><rect x="1150" y="620" width="58" height="24" rx="12"/></g>
+</svg>
+<div class="txt">
+<p class="kicker">Dossier documentaire · Mexique et États-Unis</p>
+<h1>Cinco de Mayo</h1>
+<p>Le 5 mai, on fête une victoire mexicaine. Curieusement, c’est aux États-Unis qu’on la célèbre le plus.</p>
+</div>
+</header>
+
+<article>
+<div class="col">
+<p class="lead">Posez la question à des Américains : que fête-t-on le 5 mai ? Beaucoup répondront que c’est la fête de l’indépendance du Mexique. C’est faux. Le Mexique célèbre son indépendance le 16 septembre, en souvenir d’un appel à la révolte lancé en 1810. Le Cinco de Mayo, qui veut simplement dire « cinq mai » en espagnol, rappelle un tout autre événement : une bataille, livrée un demi-siècle plus tard, que personne ne s’attendait à voir le Mexique gagner.</p>
+<p>Autre surprise : au Mexique même, ce n’est pas un jour férié officiel. Les écoles publiques sont fermées, mais la journée passe presque inaperçue dans la plupart des régions. Seul l’État de Puebla, là où la bataille a eu lieu, en fait une grande fête. C’est de l’autre côté de la frontière que le 5 mai est devenu un événement.</p>
+<p class="note">Un conseil avant de continuer : ce dossier se lit comme un reportage. Prends des notes dans tes mots au fil de ta lecture, puis classe-les toi-même dans ta fiche.</p>
+</div>
+<div class="band" style="background-image:linear-gradient(135deg,#0f3d3e,#0ea5a5 50%,#facc15)"><div class="pat"></div><span class="big">1862</span>
+<h2>Le jour où David a battu Goliath</h2>
+<p>Une petite armée contre la plus redoutée du monde.</p></div>
+<div class="col">
+<p>En 1861, le Mexique est ruiné par des années de guerre. Le président Benito Juárez annonce qu’il suspend pour deux ans le remboursement des dettes dues aux pays étrangers. La France, l’Espagne et la Grande-Bretagne envoient des navires pour réclamer leur argent. Les deux dernières négocient et repartent. La France reste. Son empereur, Napoléon III, voit là une occasion de mettre la main sur le pays et d’y installer un empire.</p>
+<p>L’armée française, considérée à l’époque comme la meilleure du monde, marche vers la capitale. Le 5 mai 1862, elle arrive devant la ville de Puebla avec 6 500 à 8 000 soldats, selon les sources. En face, le général Ignacio Zaragoza ne dispose que d’environ 4 000 hommes, mal équipés. Contre toute attente, les Mexicains repoussent l’attaque et forcent les Français à battre en retraite.</p>
+<p>La victoire n’a pas mis fin à la guerre. Zaragoza meurt de maladie quelques mois plus tard. Les Français reviennent l’année suivante avec une armée plus nombreuse, prennent Puebla, puis Mexico, et installent sur le trône un empereur européen, Maximilien. Il faudra attendre 1867 pour que les troupes françaises se retirent et que Juárez reprenne la capitale. La bataille de Puebla est tout de même restée dans les mémoires, parce qu’elle a montré aux Mexicains qu’ils pouvaient tenir tête à une grande puissance.</p>
+</div>
+<div class="band" style="background-image:linear-gradient(135deg,#be123c,#fb923c)"><div class="pat"></div><span class="big">Puebla</span>
+<h2>À Puebla, on rejoue la bataille</h2>
+<p>Là où le 5 mai est une affaire sérieuse.</p></div>
+<div class="col">
+<p>Dans la ville de Puebla, la journée est un jour férié officiel. Un grand défilé parcourt les rues, avec des militaires, des écoliers et des fanfares. Des habitants se déguisent en soldats français et mexicains pour reconstituer le combat, avec des fusils qui tirent à blanc et beaucoup de fumée.</p>
+<p>La fête s’étire sur plusieurs semaines, avec un festival international d’arts et de spectacles et un festival consacré au mole. Cette sauce épaisse et foncée, faite de piments, d’épices et de chocolat, est la grande spécialité de la région. On la sert sur de la dinde ou du poulet.</p>
+</div>
+<div class="band" style="background-image:linear-gradient(135deg,#16a34a,#0f3d3e)"><div class="pat"></div><span class="big">1863</span>
+<h2>Une fête plus américaine que mexicaine</h2>
+<p>De la fierté des immigrants aux publicités de bière.</p></div>
+<div class="col">
+<p>La nouvelle de la victoire atteint rapidement la Californie, où vivent de nombreux Mexicains. Dès 1862, des mineurs la célèbrent dans la petite ville de Columbia. L’année suivante, Los Angeles et San Francisco organisent des défilés. La fête ne disparaîtra plus de la région.</p>
+<p>Elle prend de l’ampleur dans les années 1950 et 1960. Les Américains d’origine mexicaine, qui réclament alors plus de droits et de respect, en font un symbole de fierté. Dans les années 1980, les compagnies de bière flairent la bonne affaire et lancent de grandes campagnes de publicité. Le résultat est frappant : en 2013, les Américains ont dépensé plus de 600 millions de dollars en bière pour le Cinco de Mayo, davantage que pour le Super Bowl ou la Saint-Patrick. En 2005, le Congrès des États-Unis a même adopté une résolution pour encourager la population à souligner la journée.</p>
+<p>Aujourd’hui, le 5 mai aux États-Unis est une célébration de la culture mexicaine en général : la cuisine, la musique des mariachis et le baile folklórico, ces danses où tournoient de longues jupes colorées. À Los Angeles, la rue Olvera en est le cœur. Plusieurs reprochent toutefois à la fête d’être devenue trop commerciale, de servir surtout à vendre de l’alcool et de réduire une culture à quelques clichés, comme le sombrero et la fausse moustache. Un grand journal américain l’a résumée ainsi : une fête américaine aux racines mexicaines.</p>
+</div>
+</article>
+
+<section class="dark" id="photos"><div class="wide">
+<p class="kicker" style="color:var(--gold)">Banque de photos</p>
+<h2>Des images pour ta présentation</h2>
+<p id="murmsg">Les photos libres de droits s’affichent ici quand la page est ouverte à partir du site de la classe. Si tu ne vois rien, utilise les banques ci-dessous.</p>
+<div id="mur"></div>
+<div class="grid">
+<a class="tile" href="https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&type=image&search=Cinco+de+Mayo+Puebla"><b>Wikimedia Commons</b><span>Des milliers de photos libres de droits, avec auteur et licence.</span><i>Ouvrir</i></a>
+<a class="tile" href="https://unsplash.com/s/photos/Cinco%20de%20Mayo%20Puebla"><b>Unsplash</b><span>Photos gratuites de photographes du monde entier.</span><i>Ouvrir</i></a>
+<a class="tile" href="https://www.pexels.com/search/Cinco%20de%20Mayo%20Puebla/"><b>Pexels</b><span>Photos et courtes vidéos gratuites.</span><i>Ouvrir</i></a>
+</div>
+<p class="how">Pour enregistrer une photo : clique dessus, ouvre la page de la photo, puis choisis « Télécharger ». Dans PowerPoint : Insertion, Images, Cet appareil. Écris le nom de l’auteur et la licence sous la photo, tels qu’ils sont affichés.</p>
+
+<h2 id="videos" style="margin-top:64px">À regarder</h2>
+<p>Plusieurs vidéos sont en anglais ou dans la langue du pays. Observe surtout les images.</p>
+<div class="grid">
+<a class="tile" href="https://www.youtube.com/results?search_query=desfile+5+de+mayo+Puebla"><b>Le défilé de Puebla</b><span>La parade du 5 mai dans la ville de la bataille.</span><i>Regarder</i></a>
+<a class="tile" href="https://www.youtube.com/results?search_query=representaci%C3%B3n+batalla+de+Puebla+5+de+mayo"><b>La bataille reconstituée</b><span>Soldats français contre soldats mexicains.</span><i>Regarder</i></a>
+<a class="tile" href="https://www.youtube.com/results?search_query=Cinco+de+Mayo+history+explained"><b>Le Cinco de Mayo expliqué</b><span>Pourquoi on le fête aux États-Unis.</span><i>Regarder</i></a>
+</div>
+</div></section>
+
+<section id="sources"><div class="col">
+<p class="kicker" style="color:var(--accent)">Sources</p>
+<h2>D’où viennent les informations</h2>
+<p style="font-size:16px;color:var(--soft)">Pages consultées le 8 décembre 2026. Les photos viennent de Wikimedia Commons; l’auteur et la licence sont indiqués sous chacune.</p>
+<ol>
+<li>Wikipédia, « Cinco de Mayo ». <a href="https://en.wikipedia.org/wiki/Cinco_de_Mayo">en.wikipedia.org</a></li>
+</ol>
+</div></section>
+
+<div id="box" role="dialog" aria-label="Photo agrandie"><button type="button" id="boxx">Fermer</button><img alt=""><p></p></div>
+
+<script>
+(function(){
+var ARTICLES=[["en", "Cinco de Mayo"], ["en", "Battle of Puebla"], ["es", "Batalla de Puebla"], ["es", "Cinco de Mayo"]];
+var EXCL=/logo|icon|flag|map|coat|symbol|commons|wiki|stub|ambox|portal|padlock|oojs|question|edit-|increase|decrease|steady|loudspeaker|sound|pictogram|blank|locator|diagram|poster/i;
+var seen={},list=[];
+function strip(h){var d=document.createElement('div');d.innerHTML=h||'';var t=(d.textContent||'').replace(/\s+/g,' ').trim();return t.length>70?t.slice(0,67)+'...':t}
+function get(a){
+ var u='https://'+a[0]+'.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&generator=images&gimlimit=60&titles='+encodeURIComponent(a[1])+'&prop=imageinfo&iiprop=url%7Cmime%7Csize%7Cextmetadata&iiurlwidth=1280&iiextmetadatafilter=Artist%7CLicenseShortName';
+ return fetch(u).then(function(r){return r.json()}).then(function(j){
+  var p=(j.query&&j.query.pages)||{};
+  Object.keys(p).forEach(function(k){
+   var pg=p[k],ii=pg.imageinfo&&pg.imageinfo[0];
+   if(!ii||pg.imagerepository!=='shared'||ii.mime!=='image/jpeg'||ii.width<700||EXCL.test(pg.title)||seen[pg.title])return;
+   seen[pg.title]=1;var m=ii.extmetadata||{};
+   list.push({t:pg.title.replace(/^[^:]+:/,'').replace(/\.[a-z]+$/i,''),src:ii.thumburl||ii.url,page:ii.descriptionurl,w:ii.width,h:ii.height,
+    by:strip(m.Artist&&m.Artist.value)||'auteur indiqué sur la page',lic:strip(m.LicenseShortName&&m.LicenseShortName.value)||'licence indiquée sur la page'});
+  });
+ }).catch(function(){});
+}
+function show(){
+ if(!list.length)return;
+ document.getElementById('murmsg').textContent='Clique sur une photo pour l’agrandir. Toutes viennent de Wikimedia Commons et peuvent être réutilisées si tu indiques l’auteur et la licence.';
+ var wide=list.filter(function(x){return x.w>=1100&&x.w>x.h*1.25});
+ var bands=document.querySelectorAll('.band');
+ for(var i=0;i<bands.length&&i<wide.length;i++){(function(b,x){
+  var im=new Image();im.onload=function(){
+   b.style.backgroundImage='linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.62)),url("'+x.src+'")';b.classList.add('ph');
+   var c=document.createElement('p');c.className='cred';c.innerHTML='Photo : '+x.by.replace(/</g,'&lt;')+', '+x.lic.replace(/</g,'&lt;')+', <a href="'+x.page+'">Wikimedia Commons</a>';b.appendChild(c);
+  };im.src=x.src;})(bands[i],wide[i]);}
+ var mur=document.getElementById('mur');
+ list.slice(0,18).forEach(function(x){
+  var b=document.createElement('button');b.type='button';
+  var im=document.createElement('img');im.loading='lazy';im.alt=x.t;im.src=x.src;im.onerror=function(){b.remove()};
+  var s=document.createElement('small');s.textContent=x.by+' · '+x.lic;
+  b.appendChild(im);b.appendChild(s);
+  b.onclick=function(){var bx=document.getElementById('box');bx.querySelector('img').src=x.src;bx.querySelector('img').alt=x.t;
+   bx.querySelector('p').innerHTML=x.t.replace(/</g,'&lt;')+'<br>Photo : '+x.by.replace(/</g,'&lt;')+' · '+x.lic.replace(/</g,'&lt;')+'<br><a href="'+x.page+'">Ouvrir la page de la photo pour la télécharger</a>';bx.classList.add('on')};
+  mur.appendChild(b);
+ });
+}
+var bx=document.getElementById('box');
+function close(){bx.classList.remove('on')}
+bx.addEventListener('click',function(e){if(e.target===bx||e.target.id==='boxx')close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+try{Promise.all(ARTICLES.map(get)).then(show)}catch(e){}
+})();
+</script>
+</body>
+</html>

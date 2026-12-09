@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Burning Man · Dossier documentaire</title>
+<meta name="claude:search" content="Dossier documentaire en français sur Burning Man, la ville temporaire construite chaque été dans le désert de Black Rock, au Nevada. Reportage à lire sur un décor de désert au crépuscule et de géant de bois illuminé, avec photos, vidéos et sources.">
+<style>
+:root{--bg:#f6efe6;--ink:#231a14;--soft:#4b5563;--accent:#c2410c;--dark:#17110e;--gold:#fbbf24}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.7 Georgia,"Times New Roman",serif}
+h1,h2,h3,.sans{font-family:Futura,"Century Gothic","Trebuchet MS",Arial,sans-serif;line-height:1.1;margin:0}
+a{color:var(--accent)}
+.col{max-width:720px;margin:0 auto;padding:0 22px}
+.kicker{font:700 13px/1 "Trebuchet MS",Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:linear-gradient(180deg,#141029 0%,#43245e 30%,#c2410c 62%,#f59e0b 80%,#e8d5b0 100%)}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:30% 0 0 0;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.55) 55%,rgba(0,0,0,.78))}
+.hero .txt{position:relative;z-index:2;padding:0 22px 9vh;max-width:980px;margin:0 auto;width:100%}
+.hero h1{font-size:clamp(46px,10vw,120px);letter-spacing:-.02em;text-shadow:0 4px 30px rgba(0,0,0,.55)}
+.hero p{font:400 clamp(19px,2.6vw,26px)/1.4 "Trebuchet MS",Arial,sans-serif;max-width:660px;margin:.5em 0 0;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.hero .kicker{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+article p{margin:0 0 1.25em}
+.lead{font-size:23px;line-height:1.55;margin-top:56px}
+.lead::first-letter{float:left;font:700 86px/.8 Futura,"Century Gothic","Trebuchet MS",Arial,sans-serif;color:var(--accent);padding:8px 12px 0 0}
+.note{font:15px/1.5 "Trebuchet MS",Arial,sans-serif;color:var(--soft);border-left:4px solid var(--gold);padding:4px 0 4px 14px;margin:28px 0}
+.band{position:relative;color:#fff;padding:120px 22px;margin:70px 0;overflow:hidden;background-size:cover;background-position:center}
+.band h2{font-size:clamp(34px,6vw,64px);max-width:900px;margin:0 auto;position:relative;text-shadow:0 3px 22px rgba(0,0,0,.5)}
+.band p{font:400 21px/1.5 "Trebuchet MS",Arial,sans-serif;max-width:900px;margin:18px auto 0;position:relative;opacity:.95;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.band .big{position:absolute;right:-2vw;bottom:-6vw;font:700 clamp(150px,28vw,400px)/.8 Futura,"Century Gothic","Trebuchet MS",Arial,sans-serif;opacity:.12;letter-spacing:-.04em;white-space:nowrap}
+.band .pat{position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 2px,transparent 2px 22px),repeating-linear-gradient(60deg,rgba(255,255,255,.05) 0 2px,transparent 2px 22px),repeating-linear-gradient(120deg,rgba(255,255,255,.05) 0 2px,transparent 2px 22px)}
+.band .cred{position:absolute;left:12px;bottom:8px;font:12px/1.2 Arial,sans-serif;opacity:.8;margin:0;max-width:none}
+.band .cred a{color:#fff}
+.band.ph .pat,.band.ph .big{display:none}
+.dark{background:var(--dark);color:#e9edf5;padding:80px 0 90px;margin-top:80px;font-family:"Trebuchet MS",Arial,sans-serif}
+.dark h2{color:#fff;font-size:clamp(30px,5vw,48px);margin-bottom:10px}
+.dark .wide{max-width:1100px;margin:0 auto;padding:0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:26px}
+.tile{display:block;text-decoration:none;color:#fff;border-radius:18px;padding:26px 22px 22px;min-height:170px;position:relative;overflow:hidden;transition:transform .2s;background:linear-gradient(140deg,var(--accent),rgba(0,0,0,.55)),var(--accent)}
+.tile:nth-child(even){background:linear-gradient(140deg,rgba(255,255,255,.14),rgba(255,255,255,.04))}
+.tile:hover{transform:translateY(-4px)}
+.tile b{display:block;font-size:22px;line-height:1.2}
+.tile span{display:block;font-size:16px;opacity:.9;margin-top:8px}
+.tile i{position:absolute;right:18px;bottom:14px;font-style:normal;font-weight:700;color:var(--gold)}
+.how{background:rgba(255,255,255,.08);border-radius:14px;padding:16px 20px;margin-top:22px;font-size:17px}
+#mur{columns:3 260px;column-gap:14px;margin-top:26px}
+#mur button{display:block;width:100%;margin:0 0 14px;padding:0;border:0;border-radius:14px;overflow:hidden;background:#000;cursor:zoom-in;break-inside:avoid;position:relative}
+#mur img{display:block;width:100%;height:auto;transition:transform .3s}
+#mur button:hover img{transform:scale(1.04)}
+#mur small{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;font:12px/1.25 Arial,sans-serif;color:#fff;text-align:left;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.8))}
+#box{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:50;padding:18px}
+#box.on{display:flex}
+#box img{max-width:96vw;max-height:78vh;border-radius:8px}
+#box p{color:#fff;font:15px/1.4 "Trebuchet MS",Arial,sans-serif;text-align:center;max-width:820px}
+#box a{color:var(--gold)}
+#box button{position:absolute;top:14px;right:18px;font:700 18px Arial;padding:8px 14px;border-radius:10px;border:0;cursor:pointer}
+#sources{padding:60px 0 80px;font-family:"Trebuchet MS",Arial,sans-serif}
+#sources h2{font-size:30px;color:var(--dark)}
+#sources li{margin:.55em 0;font-size:16px;line-height:1.45}
+.gl{animation:glow 2.4s ease-in-out infinite alternate}@keyframes glow{from{opacity:.35}to{opacity:.9}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path d="M0 660L180 590L340 640L520 560L700 630L900 570L1100 640L1280 590L1440 640V720H0Z" fill="#5a2a4e" opacity=".8"/>
+<path d="M0 700h1440v200H0z" fill="#d9c29a"/><path d="M0 700h1440v30H0z" fill="#b89a6a"/>
+<circle class="gl" cx="720" cy="430" r="230" fill="#fbbf24" opacity=".5"/>
+<g stroke="#17110e" stroke-width="16" stroke-linecap="round" fill="none">
+<path d="M720 330v170M720 500l-60 150M720 500l60 150M720 380l-110-90M720 380l110-90"/>
+</g>
+<circle cx="720" cy="290" r="30" fill="#17110e"/>
+<path d="M620 650h200l40 60H580z" fill="#17110e"/><path d="M560 710h320v24H560z" fill="#17110e"/>
+<g fill="#17110e"><path d="M180 700l40-70 40 70z"/><path d="M270 700l30-50 30 50z"/><rect x="1100" y="640" width="90" height="60" rx="30"/><path d="M1220 700l50-90 50 90z"/><circle cx="1010" cy="690" r="16"/><circle cx="1060" cy="690" r="16"/><rect x="1000" y="664" width="70" height="20"/></g>
+<g fill="#fbbf24"><circle cx="220" cy="676" r="4"/><circle cx="300" cy="684" r="3"/><circle cx="1144" cy="668" r="5"/><circle cx="1270" cy="670" r="4"/></g>
+</svg>
+<div class="txt">
+<p class="kicker">Dossier documentaire · États-Unis</p>
+<h1>Burning Man</h1>
+<p>Une fois par année, 70 000 personnes bâtissent une ville dans le désert du Nevada. Neuf jours plus tard, il n’en reste pas une trace.</p>
+</div>
+</header>
+
+<article>
+<div class="col">
+<p class="lead">Le désert de Black Rock, dans le nord du Nevada, est un des endroits les plus vides des États-Unis. C’est le fond d’un ancien lac asséché : une plaine blanche, parfaitement plate, où rien ne pousse. Il y fait une chaleur écrasante le jour, il y fait froid la nuit, et les tempêtes de poussière y sont fréquentes. Personne n’y vit.</p>
+<p>Pourtant, à la fin de chaque été, une ville y apparaît. Elle s’appelle Black Rock City. Elle a des rues, des quartiers, un centre, et plus de 70 000 habitants, ce qui en fait pour quelques jours une des plus grandes villes de l’État. L’événement s’étend sur neuf jours et se termine au début de septembre, autour de la fête du Travail. Quand il prend fin, tout est démonté. Burning Man n’est pas une fête traditionnelle vieille de plusieurs siècles. Elle a à peine quarante ans, mais elle a déjà ses rituels, ses valeurs et ses fidèles.</p>
+<p class="note">Un conseil avant de continuer : ce dossier se lit comme un reportage. Prends des notes dans tes mots au fil de ta lecture, puis classe-les toi-même dans ta fiche.</p>
+</div>
+<div class="band" style="background-image:linear-gradient(135deg,#17110e,#43245e 50%,#c2410c)"><div class="pat"></div><span class="big">1986</span>
+<h2>Un bonhomme de bois sur une plage</h2>
+<p>Comment un feu entre amis est devenu une ville.</p></div>
+<div class="col">
+<p>Tout commence le 22 juin 1986, sur la plage de Baker Beach, à San Francisco. Pour souligner le solstice d’été, Larry Harvey et son ami Jerry James construisent un bonhomme de bois d’environ deux mètres et demi et y mettent le feu devant une poignée de curieux. Ils recommencent l’année suivante, puis celle d’après. Le bonhomme grandit, la foule aussi. En 1988, Harvey donne un nom au rituel : Burning Man, l’homme qui brûle.</p>
+<p>La plage devient vite trop petite, et les autorités s’inquiètent. En 1990, le groupe déménage dans le désert de Black Rock, où il y a toute la place voulue. L’événement n’a presque jamais quitté cet endroit depuis.</p>
+<p>Le bonhomme, lui, n’a pas cessé de grandir. Il a longtemps mesuré une douzaine de mètres, et a atteint plus de 30 mètres en 2014. Il se dresse au centre exact de la ville. Les rues sont tracées autour de lui en grands arcs de cercle, comme les gradins d’un amphithéâtre.</p>
+</div>
+<div class="band" style="background-image:linear-gradient(135deg,#c2410c,#f59e0b)"><div class="pat"></div><span class="big">10</span>
+<h2>Une ville sans argent</h2>
+<p>Les dix principes qui servent de règles.</p></div>
+<div class="col">
+<p>Ce qui distingue Burning Man d’un festival ordinaire, ce sont ses règles. En 2004, Larry Harvey a mis par écrit dix principes qui décrivent l’esprit de l’événement. Les participants, qu’on appelle les burners, les prennent très au sérieux.</p>
+<p>Le plus surprenant concerne l’argent : on n’en utilise pas. À Black Rock City, on ne peut rien acheter ni vendre, et il n’y a aucune publicité. Tout fonctionne par le don. On offre un repas, un coup de main, un spectacle, sans rien attendre en retour. En contrepartie, chacun doit être complètement autonome et apporter son eau, sa nourriture et son abri pour toute la semaine.</p>
+<p>Autre règle : il n’y a pas de spectateurs. Tout le monde est invité à participer, à créer quelque chose, à s’exprimer. N’importe qui peut venir, sans condition. Enfin, on ne laisse aucune trace. Les burners rapportent absolument tous leurs déchets, jusqu’à l’eau de vaisselle, et des équipes ratissent ensuite le désert à la main pour ramasser le moindre débris.</p>
+</div>
+<div class="band" style="background-image:linear-gradient(135deg,#43245e,#141029)"><div class="pat"></div><span class="big">2</span>
+<h2>Deux feux pour finir</h2>
+<p>L’un est une fête, l’autre un recueillement.</p></div>
+<div class="col">
+<p>Pendant la semaine, le désert devient un immense musée à ciel ouvert. Des artistes y installent des sculptures monumentales. Des « véhicules mutants », des autos et des autobus transformés en dragons, en bateaux ou en pieuvres, circulent lentement entre les œuvres. Chacun doit être approuvé à l’avance par les organisateurs.</p>
+<p>Le samedi soir, l’avant-dernière nuit, on brûle le bonhomme. C’est le moment le plus spectaculaire : la foule entière forme un cercle autour de lui, avec des danseurs de feu et des feux d’artifice. Le lendemain, l’ambiance change complètement. On brûle le Temple, une grande structure de bois où, toute la semaine, les gens ont laissé des mots et des photos en souvenir de proches disparus. Cette fois, la foule regarde en silence.</p>
+<p>Burning Man n’est pas à l’abri des imprévus ni des critiques. L’édition de 2020 a été annulée à cause de la pandémie. En 2023, des pluies exceptionnelles ont transformé la plaine en boue et bloqué les routes, si bien que des dizaines de milliers de personnes sont restées coincées sur place. Certains reprochent aussi à l’événement d’être devenu coûteux et de s’éloigner de ses idéaux. Pour ses fidèles, il demeure une expérience : vivre quelques jours dans une société qui fonctionne autrement.</p>
+</div>
+</article>
+
+<section class="dark" id="photos"><div class="wide">
+<p class="kicker" style="color:var(--gold)">Banque de photos</p>
+<h2>Des images pour ta présentation</h2>
+<p id="murmsg">Les photos libres de droits s’affichent ici quand la page est ouverte à partir du site de la classe. Si tu ne vois rien, utilise les banques ci-dessous.</p>
+<div id="mur"></div>
+<div class="grid">
+<a class="tile" href="https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&type=image&search=Burning+Man+art+installation"><b>Wikimedia Commons</b><span>Des milliers de photos libres de droits, avec auteur et licence.</span><i>Ouvrir</i></a>
+<a class="tile" href="https://unsplash.com/s/photos/Burning%20Man%20art%20installation"><b>Unsplash</b><span>Photos gratuites de photographes du monde entier.</span><i>Ouvrir</i></a>
+<a class="tile" href="https://www.pexels.com/search/Burning%20Man%20art%20installation/"><b>Pexels</b><span>Photos et courtes vidéos gratuites.</span><i>Ouvrir</i></a>
+</div>
+<p class="how">Pour enregistrer une photo : clique dessus, ouvre la page de la photo, puis choisis « Télécharger ». Dans PowerPoint : Insertion, Images, Cet appareil. Écris le nom de l’auteur et la licence sous la photo, tels qu’ils sont affichés.</p>
+
+<h2 id="videos" style="margin-top:64px">À regarder</h2>
+<p>Plusieurs vidéos sont en anglais ou dans la langue du pays. Observe surtout les images.</p>
+<div class="grid">
+<a class="tile" href="https://www.youtube.com/results?search_query=Black+Rock+City+aerial+drone+Burning+Man"><b>Black Rock City vue du ciel</b><span>La ville en arc de cercle dans le désert.</span><i>Regarder</i></a>
+<a class="tile" href="https://www.youtube.com/results?search_query=Burning+Man+art+installations+mutant+vehicles"><b>Les œuvres d’art</b><span>Sculptures géantes et véhicules mutants.</span><i>Regarder</i></a>
+<a class="tile" href="https://www.youtube.com/results?search_query=Burning+Man+reportage+fran%C3%A7ais"><b>Burning Man expliqué</b><span>Reportages en français.</span><i>Regarder</i></a>
+</div>
+</div></section>
+
+<section id="sources"><div class="col">
+<p class="kicker" style="color:var(--accent)">Sources</p>
+<h2>D’où viennent les informations</h2>
+<p style="font-size:16px;color:var(--soft)">Pages consultées le 8 décembre 2026. Les photos viennent de Wikimedia Commons; l’auteur et la licence sont indiqués sous chacune.</p>
+<ol>
+<li>Wikipédia, « Burning Man ». <a href="https://en.wikipedia.org/wiki/Burning_Man">en.wikipedia.org</a></li>
+<li>Burning Man Project, « The 10 Principles of Burning Man ». <a href="https://burningman.org/about/10-principles/">burningman.org</a></li>
+</ol>
+</div></section>
+
+<div id="box" role="dialog" aria-label="Photo agrandie"><button type="button" id="boxx">Fermer</button><img alt=""><p></p></div>
+
+<script>
+(function(){
+var ARTICLES=[["en", "Burning Man"], ["fr", "Burning Man"], ["en", "Black Rock Desert"]];
+var EXCL=/logo|icon|flag|map|coat|symbol|commons|wiki|stub|ambox|portal|padlock|oojs|question|edit-|increase|decrease|steady|loudspeaker|sound|pictogram|blank|locator|diagram|poster|nude|naked|topless|body/i;
+var seen={},list=[];
+function strip(h){var d=document.createElement('div');d.innerHTML=h||'';var t=(d.textContent||'').replace(/\s+/g,' ').trim();return t.length>70?t.slice(0,67)+'...':t}
+function get(a){
+ var u='https://'+a[0]+'.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&generator=images&gimlimit=60&titles='+encodeURIComponent(a[1])+'&prop=imageinfo&iiprop=url%7Cmime%7Csize%7Cextmetadata&iiurlwidth=1280&iiextmetadatafilter=Artist%7CLicenseShortName';
+ return fetch(u).then(function(r){return r.json()}).then(function(j){
+  var p=(j.query&&j.query.pages)||{};
+  Object.keys(p).forEach(function(k){
+   var pg=p[k],ii=pg.imageinfo&&pg.imageinfo[0];
+   if(!ii||pg.imagerepository!=='shared'||ii.mime!=='image/jpeg'||ii.width<700||EXCL.test(pg.title)||seen[pg.title])return;
+   seen[pg.title]=1;var m=ii.extmetadata||{};
+   list.push({t:pg.title.replace(/^[^:]+:/,'').replace(/\.[a-z]+$/i,''),src:ii.thumburl||ii.url,page:ii.descriptionurl,w:ii.width,h:ii.height,
+    by:strip(m.Artist&&m.Artist.value)||'auteur indiqué sur la page',lic:strip(m.LicenseShortName&&m.LicenseShortName.value)||'licence indiquée sur la page'});
+  });
+ }).catch(function(){});
+}
+function show(){
+ if(!list.length)return;
+ document.getElementById('murmsg').textContent='Clique sur une photo pour l’agrandir. Toutes viennent de Wikimedia Commons et peuvent être réutilisées si tu indiques l’auteur et la licence.';
+ var wide=list.filter(function(x){return x.w>=1100&&x.w>x.h*1.25});
+ var bands=document.querySelectorAll('.band');
+ for(var i=0;i<bands.length&&i<wide.length;i++){(function(b,x){
+  var im=new Image();im.onload=function(){
+   b.style.backgroundImage='linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.62)),url("'+x.src+'")';b.classList.add('ph');
+   var c=document.createElement('p');c.className='cred';c.innerHTML='Photo : '+x.by.replace(/</g,'&lt;')+', '+x.lic.replace(/</g,'&lt;')+', <a href="'+x.page+'">Wikimedia Commons</a>';b.appendChild(c);
+  };im.src=x.src;})(bands[i],wide[i]);}
+ var mur=document.getElementById('mur');
+ list.slice(0,18).forEach(function(x){
+  var b=document.createElement('button');b.type='button';
+  var im=document.createElement('img');im.loading='lazy';im.alt=x.t;im.src=x.src;im.onerror=function(){b.remove()};
+  var s=document.createElement('small');s.textContent=x.by+' · '+x.lic;
+  b.appendChild(im);b.appendChild(s);
+  b.onclick=function(){var bx=document.getElementById('box');bx.querySelector('img').src=x.src;bx.querySelector('img').alt=x.t;
+   bx.querySelector('p').innerHTML=x.t.replace(/</g,'&lt;')+'<br>Photo : '+x.by.replace(/</g,'&lt;')+' · '+x.lic.replace(/</g,'&lt;')+'<br><a href="'+x.page+'">Ouvrir la page de la photo pour la télécharger</a>';bx.classList.add('on')};
+  mur.appendChild(b);
+ });
+}
+var bx=document.getElementById('box');
+function close(){bx.classList.remove('on')}
+bx.addEventListener('click',function(e){if(e.target===bx||e.target.id==='boxx')close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+try{Promise.all(ARTICLES.map(get)).then(show)}catch(e){}
+})();
+</script>
+</body>
+</html>

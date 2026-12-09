@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hanami · Dossier documentaire</title>
+<meta name="claude:search" content="Dossier documentaire en français sur le hanami, la coutume japonaise d&#x27;aller admirer les cerisiers en fleurs au printemps. Reportage à lire sur un décor de ciel pâle, de mont Fuji et de pétales roses qui tombent, avec photos, vidéos et sources.">
+<style>
+:root{--bg:#fff7fa;--ink:#2b2230;--soft:#4b5563;--accent:#c2185b;--dark:#3b1d3a;--gold:#ffc2d1}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.7 Georgia,"Times New Roman",serif}
+h1,h2,h3,.sans{font-family:"Hiragino Mincho ProN","Yu Mincho",Garamond,Georgia,serif;line-height:1.1;margin:0}
+a{color:var(--accent)}
+.col{max-width:720px;margin:0 auto;padding:0 22px}
+.kicker{font:700 13px/1 "Trebuchet MS",Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:linear-gradient(180deg,#a8d8f0 0%,#d9eefa 40%,#ffe3ec 75%,#ffc2d1 100%)}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:30% 0 0 0;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.55) 55%,rgba(0,0,0,.78))}
+.hero .txt{position:relative;z-index:2;padding:0 22px 9vh;max-width:980px;margin:0 auto;width:100%}
+.hero h1{font-size:clamp(46px,10vw,120px);letter-spacing:-.02em;text-shadow:0 4px 30px rgba(0,0,0,.55)}
+.hero p{font:400 clamp(19px,2.6vw,26px)/1.4 "Trebuchet MS",Arial,sans-serif;max-width:660px;margin:.5em 0 0;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.hero .kicker{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+article p{margin:0 0 1.25em}
+.lead{font-size:23px;line-height:1.55;margin-top:56px}
+.lead::first-letter{float:left;font:700 86px/.8 "Hiragino Mincho ProN","Yu Mincho",Garamond,Georgia,serif;color:var(--accent);padding:8px 12px 0 0}
+.note{font:15px/1.5 "Trebuchet MS",Arial,sans-serif;color:var(--soft);border-left:4px solid var(--gold);padding:4px 0 4px 14px;margin:28px 0}
+.band{position:relative;color:#fff;padding:120px 22px;margin:70px 0;overflow:hidden;background-size:cover;background-position:center}
+.band h2{font-size:clamp(34px,6vw,64px);max-width:900px;margin:0 auto;position:relative;text-shadow:0 3px 22px rgba(0,0,0,.5)}
+.band p{font:400 21px/1.5 "Trebuchet MS",Arial,sans-serif;max-width:900px;margin:18px auto 0;position:relative;opacity:.95;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.band .big{position:absolute;right:-2vw;bottom:-6vw;font:700 clamp(150px,28vw,400px)/.8 "Hiragino Mincho ProN","Yu Mincho",Garamond,Georgia,serif;opacity:.12;letter-spacing:-.04em;white-space:nowrap}
+.band .pat{position:absolute;inset:0;background-image:radial-gradient(ellipse 9px 5px at 20px 18px,rgba(255,255,255,.4) 98%,transparent),radial-gradient(ellipse 5px 9px at 62px 52px,rgba(255,255,255,.3) 98%,transparent);background-size:90px 80px}
+.band .cred{position:absolute;left:12px;bottom:8px;font:12px/1.2 Arial,sans-serif;opacity:.8;margin:0;max-width:none}
+.band .cred a{color:#fff}
+.band.ph .pat,.band.ph .big{display:none}
+.dark{background:var(--dark);color:#e9edf5;padding:80px 0 90px;margin-top:80px;font-family:"Trebuchet MS",Arial,sans-serif}
+.dark h2{color:#fff;font-size:clamp(30px,5vw,48px);margin-bottom:10px}
+.dark .wide{max-width:1100px;margin:0 auto;padding:0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:26px}
+.tile{display:block;text-decoration:none;color:#fff;border-radius:18px;padding:26px 22px 22px;min-height:170px;position:relative;overflow:hidden;transition:transform .2s;background:linear-gradient(140deg,var(--accent),rgba(0,0,0,.55)),var(--accent)}
+.tile:nth-child(even){background:linear-gradient(140deg,rgba(255,255,255,.14),rgba(255,255,255,.04))}
+.tile:hover{transform:translateY(-4px)}
+.tile b{display:block;font-size:22px;line-height:1.2}
+.tile span{display:block;font-size:16px;opacity:.9;margin-top:8px}
+.tile i{position:absolute;right:18px;bottom:14px;font-style:normal;font-weight:700;color:var(--gold)}
+.how{background:rgba(255,255,255,.08);border-radius:14px;padding:16px 20px;margin-top:22px;font-size:17px}
+#mur{columns:3 260px;column-gap:14px;margin-top:26px}
+#mur button{display:block;width:100%;margin:0 0 14px;padding:0;border:0;border-radius:14px;overflow:hidden;background:#000;cursor:zoom-in;break-inside:avoid;position:relative}
+#mur img{display:block;width:100%;height:auto;transition:transform .3s}
+#mur button:hover img{transform:scale(1.04)}
+#mur small{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;font:12px/1.25 Arial,sans-serif;color:#fff;text-align:left;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.8))}
+#box{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:50;padding:18px}
+#box.on{display:flex}
+#box img{max-width:96vw;max-height:78vh;border-radius:8px}
+#box p{color:#fff;font:15px/1.4 "Trebuchet MS",Arial,sans-serif;text-align:center;max-width:820px}
+#box a{color:var(--gold)}
+#box button{position:absolute;top:14px;right:18px;font:700 18px Arial;padding:8px 14px;border-radius:10px;border:0;cursor:pointer}
+#sources{padding:60px 0 80px;font-family:"Trebuchet MS",Arial,sans-serif}
+#sources h2{font-size:30px;color:var(--dark)}
+#sources li{margin:.55em 0;font-size:16px;line-height:1.45}
+.pt{animation:drift 9s linear infinite}@keyframes drift{from{transform:translate(0,-60px) rotate(0)}to{transform:translate(-220px,960px) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path d="M420 700L660 330Q700 290 740 330L980 700Z" fill="#7d8fb3"/><path d="M620 392L660 330Q700 290 740 330L780 392L740 372L712 402L690 368L660 400Z" fill="#fff"/>
+<path d="M0 700Q360 650 720 690T1440 670V900H0Z" fill="#7bb661"/>
+<path d="M-20 160Q260 190 480 120Q640 80 760 140" stroke="#4a2c2a" stroke-width="22" fill="none" stroke-linecap="round"/>
+<path d="M300 150Q380 60 470 40M520 112Q600 190 700 210" stroke="#4a2c2a" stroke-width="12" fill="none" stroke-linecap="round"/>
+<path d="M1460 300Q1240 330 1100 260Q1000 210 940 250" stroke="#4a2c2a" stroke-width="18" fill="none" stroke-linecap="round"/>
+<g fill="#ffb3c7"><circle cx="120" cy="150" r="46"/><circle cx="240" cy="190" r="54"/><circle cx="380" cy="110" r="60"/><circle cx="470" cy="50" r="44"/><circle cx="560" cy="130" r="52"/><circle cx="690" cy="200" r="46"/><circle cx="760" cy="140" r="36"/><circle cx="1380" cy="300" r="56"/><circle cx="1250" cy="330" r="50"/><circle cx="1110" cy="260" r="58"/><circle cx="980" cy="240" r="44"/></g>
+<g fill="#ff8fab"><circle cx="180" cy="130" r="30"/><circle cx="320" cy="170" r="34"/><circle cx="440" cy="120" r="30"/><circle cx="620" cy="160" r="30"/><circle cx="1320" cy="280" r="34"/><circle cx="1180" cy="300" r="30"/><circle cx="1040" cy="230" r="28"/></g>
+<g fill="#ffd6e0"><circle cx="270" cy="120" r="18"/><circle cx="520" cy="80" r="18"/><circle cx="1240" cy="270" r="18"/><circle cx="90" cy="190" r="16"/></g>
+<g fill="#ff8fab">
+<ellipse class="pt" cx="300" cy="0" rx="9" ry="5"/><ellipse class="pt" cx="620" cy="0" rx="8" ry="5" style="animation-delay:2s"/><ellipse class="pt" cx="900" cy="0" rx="9" ry="5" style="animation-delay:4s"/><ellipse class="pt" cx="1150" cy="0" rx="8" ry="5" style="animation-delay:1s"/><ellipse class="pt" cx="1380" cy="0" rx="9" ry="5" style="animation-delay:6s"/><ellipse class="pt" cx="780" cy="0" rx="8" ry="5" style="animation-delay:7.2s"/><ellipse class="pt" cx="480" cy="0" rx="9" ry="5" style="animation-delay:5s"/><ellipse class="pt" cx="1020" cy="0" rx="8" ry="5" style="animation-delay:3s"/>
+</g>
+</svg>
+<div class="txt">
+<p class="kicker">Dossier documentaire · Japon</p>
+<h1>Hanami</h1>
+<p>Au Japon, quand les cerisiers fleurissent, tout le pays sort s’asseoir sous les arbres. Il faut faire vite : dans deux semaines, il ne restera rien.</p>
+</div>
+</header>
+
+<article>
+<div class="col">
+<p class="lead">Au parc Ueno, à Tokyo, les premiers arrivent bien avant le lever du soleil. Ils étendent une grande bâche au pied d’un cerisier, s’assoient dessus et attendent. Souvent, c’est le plus jeune employé du bureau qui a hérité de la mission : garder la place jusqu’à ce que ses collègues le rejoignent en fin de journée, les bras chargés de nourriture. Dans les endroits les plus courus, certains viennent réserver leur coin des heures, voire des jours à l’avance.</p>
+<p>Cette coutume s’appelle le hanami. Le mot veut dire littéralement « regarder les fleurs ». En pratique, il désigne presque toujours les fleurs de cerisier, les sakura. Ce n’est pas un festival organisé avec une date et un programme. C’est une habitude que partage tout un pays : au printemps, on sort manger et boire sous les arbres en fleurs, en famille, entre amis ou entre collègues.</p>
+<p class="note">Un conseil avant de continuer : ce dossier se lit comme un reportage. Prends des notes dans tes mots au fil de ta lecture, puis classe-les toi-même dans ta fiche.</p>
+</div>
+<div class="band" style="background-image:linear-gradient(135deg,#3b1d3a,#c2185b 60%,#ffb3c7)"><div class="pat"></div><span class="big">812</span>
+<h2>Douze siècles sous les arbres</h2>
+<p>D’un loisir d’empereur à une habitude de tout le monde.</p></div>
+<div class="col">
+<p>La coutume a plus de mille ans. À l’époque de Nara, entre 710 et 794, la noblesse japonaise admirait d’abord les fleurs de prunier, une mode venue de Chine, où l’on aimait boire du vin et réciter des poèmes sous ces arbres. C’est à l’époque de Heian, qui commence en 794, que le cerisier prend toute la place. Une chronique mentionne une floraison observée en 812, et l’empereur Saga organise à la cour de Kyoto des fêtes avec du saké et des banquets sous les sakura.</p>
+<p>Le mot hanami apparaît avec ce sens dans le Dit du Genji, un roman écrit à cette époque et considéré comme l’un des plus anciens du monde.</p>
+<p>Pendant des siècles, ce plaisir reste réservé à la cour, puis aux samouraïs. Tout change à l’époque d’Edo, quand le shogun Tokugawa Yoshimune fait planter des cerisiers dans des lieux publics pour que les gens ordinaires puissent en profiter eux aussi. Depuis, le hanami appartient à tout le monde.</p>
+</div>
+<div class="band" style="background-image:linear-gradient(135deg,#ffb3c7,#ff8fab 40%,#7d8fb3)"><div class="pat"></div><span class="big">桜</span>
+<h2>La météo des fleurs</h2>
+<p>Un pays entier surveille le même bulletin.</p></div>
+<div class="col">
+<p>Les cerisiers ne fleurissent pas partout en même temps. La floraison commence au sud, dans les îles d’Okinawa, dès le mois de janvier. Elle remonte ensuite lentement vers le nord, atteint Tokyo, Kyoto et Osaka vers la fin mars ou le début d’avril, et arrive sur l’île de Hokkaido en mai.</p>
+<p>Les Japonais suivent cette progression comme on suit ici l’arrivée d’une tempête de neige. On l’appelle le sakura zensen, le front des cerisiers en fleurs. Longtemps annoncé par l’agence météorologique nationale, il fait aujourd’hui l’objet de prévisions détaillées, ville par ville, que les médias diffusent chaque jour. Les familles et les entreprises planifient leur sortie en conséquence.</p>
+<p>L’enjeu est réel, parce que la fenêtre est courte. Une fois ouvertes, les fleurs ne tiennent qu’une ou deux semaines, et moins encore s’il pleut ou s’il vente.</p>
+</div>
+<div class="band" style="background-image:linear-gradient(135deg,#2b2230,#3b1d3a 50%,#c2185b)"><div class="pat"></div><span class="big">花</span>
+<h2>Belles parce qu’elles ne durent pas</h2>
+<p>Ce que les Japonais voient dans une fleur qui tombe.</p></div>
+<div class="col">
+<p>Sous les arbres, l’ambiance est à la fête. On partage des boîtes à lunch appelées bento, on boit du saké, on écoute de la musique. On mange des dango, de petites boules de pâte de riz enfilées sur un bâtonnet, souvent roses, blanches et vertes. Un proverbe se moque d’ailleurs gentiment des fêtards : hana yori dango, « les boulettes plutôt que les fleurs ». Autrement dit, plusieurs viennent surtout pour le repas.</p>
+<p>La fête continue après le coucher du soleil. On parle alors de yozakura, les cerisiers de nuit. Au parc Ueno, des lanternes de papier sont accrochées dans les arbres pour l’occasion.</p>
+<p>Si les Japonais tiennent autant à ce moment, c’est qu’ils y voient une image de la vie elle-même : quelque chose de lumineux et de magnifique, mais qui passe très vite. Regarder les pétales tomber, c’est se rappeler qu’il faut profiter des belles choses pendant qu’elles sont là. Le cerisier est devenu un symbole du pays. En 1912, le Japon en a offert 3 000 aux États-Unis en signe d’amitié. Ils fleurissent encore chaque printemps à Washington.</p>
+</div>
+</article>
+
+<section class="dark" id="photos"><div class="wide">
+<p class="kicker" style="color:var(--gold)">Banque de photos</p>
+<h2>Des images pour ta présentation</h2>
+<p id="murmsg">Les photos libres de droits s’affichent ici quand la page est ouverte à partir du site de la classe. Si tu ne vois rien, utilise les banques ci-dessous.</p>
+<div id="mur"></div>
+<div class="grid">
+<a class="tile" href="https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&type=image&search=hanami+cherry+blossom+Japan"><b>Wikimedia Commons</b><span>Des milliers de photos libres de droits, avec auteur et licence.</span><i>Ouvrir</i></a>
+<a class="tile" href="https://unsplash.com/s/photos/hanami%20cherry%20blossom%20Japan"><b>Unsplash</b><span>Photos gratuites de photographes du monde entier.</span><i>Ouvrir</i></a>
+<a class="tile" href="https://www.pexels.com/search/hanami%20cherry%20blossom%20Japan/"><b>Pexels</b><span>Photos et courtes vidéos gratuites.</span><i>Ouvrir</i></a>
+</div>
+<p class="how">Pour enregistrer une photo : clique dessus, ouvre la page de la photo, puis choisis « Télécharger ». Dans PowerPoint : Insertion, Images, Cet appareil. Écris le nom de l’auteur et la licence sous la photo, tels qu’ils sont affichés.</p>
+
+<h2 id="videos" style="margin-top:64px">À regarder</h2>
+<p>Plusieurs vidéos sont en anglais ou dans la langue du pays. Observe surtout les images.</p>
+<div class="grid">
+<a class="tile" href="https://www.youtube.com/results?search_query=hanami+Ueno+park+Tokyo"><b>Le hanami au parc Ueno</b><span>Pique-niques sous les cerisiers à Tokyo.</span><i>Regarder</i></a>
+<a class="tile" href="https://www.youtube.com/results?search_query=yozakura+night+cherry+blossoms+Japan"><b>Les cerisiers la nuit</b><span>Yozakura et lanternes.</span><i>Regarder</i></a>
+<a class="tile" href="https://www.youtube.com/results?search_query=hanami+Japon+cerisiers+en+fleurs+reportage"><b>Le hanami expliqué</b><span>Reportages en français.</span><i>Regarder</i></a>
+</div>
+</div></section>
+
+<section id="sources"><div class="col">
+<p class="kicker" style="color:var(--accent)">Sources</p>
+<h2>D’où viennent les informations</h2>
+<p style="font-size:16px;color:var(--soft)">Pages consultées le 8 décembre 2026. Les photos viennent de Wikimedia Commons; l’auteur et la licence sont indiqués sous chacune.</p>
+<ol>
+<li>Wikipédia, « Hanami ». <a href="https://en.wikipedia.org/wiki/Hanami">en.wikipedia.org</a></li>
+<li>japan-guide.com, « Cherry Blossoms ». <a href="https://www.japan-guide.com/e/e2011.html">japan-guide.com</a></li>
+</ol>
+</div></section>
+
+<div id="box" role="dialog" aria-label="Photo agrandie"><button type="button" id="boxx">Fermer</button><img alt=""><p></p></div>
+
+<script>
+(function(){
+var ARTICLES=[["en", "Hanami"], ["fr", "Hanami"], ["en", "Cherry blossom"], ["ja", "花見"]];
+var EXCL=/logo|icon|flag|map|coat|symbol|commons|wiki|stub|ambox|portal|padlock|oojs|question|edit-|increase|decrease|steady|loudspeaker|sound|pictogram|blank|locator|diagram|poster/i;
+var seen={},list=[];
+function strip(h){var d=document.createElement('div');d.innerHTML=h||'';var t=(d.textContent||'').replace(/\s+/g,' ').trim();return t.length>70?t.slice(0,67)+'...':t}
+function get(a){
+ var u='https://'+a[0]+'.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&generator=images&gimlimit=60&titles='+encodeURIComponent(a[1])+'&prop=imageinfo&iiprop=url%7Cmime%7Csize%7Cextmetadata&iiurlwidth=1280&iiextmetadatafilter=Artist%7CLicenseShortName';
+ return fetch(u).then(function(r){return r.json()}).then(function(j){
+  var p=(j.query&&j.query.pages)||{};
+  Object.keys(p).forEach(function(k){
+   var pg=p[k],ii=pg.imageinfo&&pg.imageinfo[0];
+   if(!ii||pg.imagerepository!=='shared'||ii.mime!=='image/jpeg'||ii.width<700||EXCL.test(pg.title)||seen[pg.title])return;
+   seen[pg.title]=1;var m=ii.extmetadata||{};
+   list.push({t:pg.title.replace(/^[^:]+:/,'').replace(/\.[a-z]+$/i,''),src:ii.thumburl||ii.url,page:ii.descriptionurl,w:ii.width,h:ii.height,
+    by:strip(m.Artist&&m.Artist.value)||'auteur indiqué sur la page',lic:strip(m.LicenseShortName&&m.LicenseShortName.value)||'licence indiquée sur la page'});
+  });
+ }).catch(function(){});
+}
+function show(){
+ if(!list.length)return;
+ document.getElementById('murmsg').textContent='Clique sur une photo pour l’agrandir. Toutes viennent de Wikimedia Commons et peuvent être réutilisées si tu indiques l’auteur et la licence.';
+ var wide=list.filter(function(x){return x.w>=1100&&x.w>x.h*1.25});
+ var bands=document.querySelectorAll('.band');
+ for(var i=0;i<bands.length&&i<wide.length;i++){(function(b,x){
+  var im=new Image();im.onload=function(){
+   b.style.backgroundImage='linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.62)),url("'+x.src+'")';b.classList.add('ph');
+   var c=document.createElement('p');c.className='cred';c.innerHTML='Photo : '+x.by.replace(/</g,'&lt;')+', '+x.lic.replace(/</g,'&lt;')+', <a href="'+x.page+'">Wikimedia Commons</a>';b.appendChild(c);
+  };im.src=x.src;})(bands[i],wide[i]);}
+ var mur=document.getElementById('mur');
+ list.slice(0,18).forEach(function(x){
+  var b=document.createElement('button');b.type='button';
+  var im=document.createElement('img');im.loading='lazy';im.alt=x.t;im.src=x.src;im.onerror=function(){b.remove()};
+  var s=document.createElement('small');s.textContent=x.by+' · '+x.lic;
+  b.appendChild(im);b.appendChild(s);
+  b.onclick=function(){var bx=document.getElementById('box');bx.querySelector('img').src=x.src;bx.querySelector('img').alt=x.t;
+   bx.querySelector('p').innerHTML=x.t.replace(/</g,'&lt;')+'<br>Photo : '+x.by.replace(/</g,'&lt;')+' · '+x.lic.replace(/</g,'&lt;')+'<br><a href="'+x.page+'">Ouvrir la page de la photo pour la télécharger</a>';bx.classList.add('on')};
+  mur.appendChild(b);
+ });
+}
+var bx=document.getElementById('box');
+function close(){bx.classList.remove('on')}
+bx.addEventListener('click',function(e){if(e.target===bx||e.target.id==='boxx')close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+try{Promise.all(ARTICLES.map(get)).then(show)}catch(e){}
+})();
+</script>
+</body>
+</html>

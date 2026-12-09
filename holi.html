@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holi · Dossier documentaire</title>
+<meta name="claude:search" content="Dossier documentaire en français sur Holi, la fête hindoue des couleurs célébrée au printemps en Inde et au Népal. Reportage à lire sur un décor de nuages de poudres colorées, avec photos, vidéos et sources.">
+<style>
+:root{--bg:#fffaf5;--ink:#2a1a3a;--soft:#4b5563;--accent:#c026d3;--dark:#2e1065;--gold:#fde047}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.7 Georgia,"Times New Roman",serif}
+h1,h2,h3,.sans{font-family:"Avenir Next","Avenir","Segoe UI","Trebuchet MS",sans-serif;line-height:1.1;margin:0}
+a{color:var(--accent)}
+.col{max-width:720px;margin:0 auto;padding:0 22px}
+.kicker{font:700 13px/1 "Trebuchet MS",Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:radial-gradient(circle at 18% 28%,#ec4899 0%,rgba(236,72,153,0) 34%),radial-gradient(circle at 78% 20%,#facc15 0%,rgba(250,204,21,0) 32%),radial-gradient(circle at 55% 55%,#22d3ee 0%,rgba(34,211,238,0) 36%),radial-gradient(circle at 22% 78%,#84cc16 0%,rgba(132,204,22,0) 34%),radial-gradient(circle at 86% 74%,#f97316 0%,rgba(249,115,22,0) 36%),#6d28d9}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:30% 0 0 0;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.55) 55%,rgba(0,0,0,.78))}
+.hero .txt{position:relative;z-index:2;padding:0 22px 9vh;max-width:980px;margin:0 auto;width:100%}
+.hero h1{font-size:clamp(46px,10vw,120px);letter-spacing:-.02em;text-shadow:0 4px 30px rgba(0,0,0,.55)}
+.hero p{font:400 clamp(19px,2.6vw,26px)/1.4 "Trebuchet MS",Arial,sans-serif;max-width:660px;margin:.5em 0 0;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.hero .kicker{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+article p{margin:0 0 1.25em}
+.lead{font-size:23px;line-height:1.55;margin-top:56px}
+.lead::first-letter{float:left;font:700 86px/.8 "Avenir Next","Avenir","Segoe UI","Trebuchet MS",sans-serif;color:var(--accent);padding:8px 12px 0 0}
+.note{font:15px/1.5 "Trebuchet MS",Arial,sans-serif;color:var(--soft);border-left:4px solid var(--gold);padding:4px 0 4px 14px;margin:28px 0}
+.band{position:relative;color:#fff;padding:120px 22px;margin:70px 0;overflow:hidden;background-size:cover;background-position:center}
+.band h2{font-size:clamp(34px,6vw,64px);max-width:900px;margin:0 auto;position:relative;text-shadow:0 3px 22px rgba(0,0,0,.5)}
+.band p{font:400 21px/1.5 "Trebuchet MS",Arial,sans-serif;max-width:900px;margin:18px auto 0;position:relative;opacity:.95;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.band .big{position:absolute;right:-2vw;bottom:-6vw;font:700 clamp(150px,28vw,400px)/.8 "Avenir Next","Avenir","Segoe UI","Trebuchet MS",sans-serif;opacity:.12;letter-spacing:-.04em;white-space:nowrap}
+.band .pat{position:absolute;inset:0;background-image:radial-gradient(circle at 20px 20px,rgba(250,204,21,.45) 5px,transparent 6px),radial-gradient(circle at 60px 50px,rgba(34,211,238,.45) 7px,transparent 8px),radial-gradient(circle at 96px 18px,rgba(236,72,153,.5) 4px,transparent 5px),radial-gradient(circle at 120px 64px,rgba(132,204,22,.45) 6px,transparent 7px);background-size:140px 84px}
+.band .cred{position:absolute;left:12px;bottom:8px;font:12px/1.2 Arial,sans-serif;opacity:.8;margin:0;max-width:none}
+.band .cred a{color:#fff}
+.band.ph .pat,.band.ph .big{display:none}
+.dark{background:var(--dark);color:#e9edf5;padding:80px 0 90px;margin-top:80px;font-family:"Trebuchet MS",Arial,sans-serif}
+.dark h2{color:#fff;font-size:clamp(30px,5vw,48px);margin-bottom:10px}
+.dark .wide{max-width:1100px;margin:0 auto;padding:0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:26px}
+.tile{display:block;text-decoration:none;color:#fff;border-radius:18px;padding:26px 22px 22px;min-height:170px;position:relative;overflow:hidden;transition:transform .2s;background:linear-gradient(140deg,var(--accent),rgba(0,0,0,.55)),var(--accent)}
+.tile:nth-child(even){background:linear-gradient(140deg,rgba(255,255,255,.14),rgba(255,255,255,.04))}
+.tile:hover{transform:translateY(-4px)}
+.tile b{display:block;font-size:22px;line-height:1.2}
+.tile span{display:block;font-size:16px;opacity:.9;margin-top:8px}
+.tile i{position:absolute;right:18px;bottom:14px;font-style:normal;font-weight:700;color:var(--gold)}
+.how{background:rgba(255,255,255,.08);border-radius:14px;padding:16px 20px;margin-top:22px;font-size:17px}
+#mur{columns:3 260px;column-gap:14px;margin-top:26px}
+#mur button{display:block;width:100%;margin:0 0 14px;padding:0;border:0;border-radius:14px;overflow:hidden;background:#000;cursor:zoom-in;break-inside:avoid;position:relative}
+#mur img{display:block;width:100%;height:auto;transition:transform .3s}
+#mur button:hover img{transform:scale(1.04)}
+#mur small{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;font:12px/1.25 Arial,sans-serif;color:#fff;text-align:left;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.8))}
+#box{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:50;padding:18px}
+#box.on{display:flex}
+#box img{max-width:96vw;max-height:78vh;border-radius:8px}
+#box p{color:#fff;font:15px/1.4 "Trebuchet MS",Arial,sans-serif;text-align:center;max-width:820px}
+#box a{color:var(--gold)}
+#box button{position:absolute;top:14px;right:18px;font:700 18px Arial;padding:8px 14px;border-radius:10px;border:0;cursor:pointer}
+#sources{padding:60px 0 80px;font-family:"Trebuchet MS",Arial,sans-serif}
+#sources h2{font-size:30px;color:var(--dark)}
+#sources li{margin:.55em 0;font-size:16px;line-height:1.45}
+.pf{animation:puff 6s ease-in-out infinite alternate;transform-origin:center;transform-box:fill-box}@keyframes puff{from{transform:scale(.85);opacity:.55}to{transform:scale(1.2);opacity:.9}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><filter id="bl"><feGaussianBlur stdDeviation="26"/></filter></defs>
+<g filter="url(#bl)">
+<circle class="pf" cx="260" cy="260" r="170" fill="#ec4899"/><circle class="pf" cx="1120" cy="200" r="190" fill="#facc15" style="animation-delay:1s"/><circle class="pf" cx="760" cy="420" r="200" fill="#22d3ee" style="animation-delay:2s"/><circle class="pf" cx="380" cy="640" r="180" fill="#84cc16" style="animation-delay:3s"/><circle class="pf" cx="1200" cy="620" r="210" fill="#f97316" style="animation-delay:1.6s"/><circle class="pf" cx="620" cy="140" r="120" fill="#a855f7" style="animation-delay:2.6s"/>
+</g>
+<g fill="#fff" opacity=".8"><circle cx="210" cy="180" r="5"/><circle cx="320" cy="300" r="4"/><circle cx="700" cy="360" r="6"/><circle cx="840" cy="470" r="4"/><circle cx="1080" cy="150" r="5"/><circle cx="1180" cy="260" r="4"/><circle cx="420" cy="590" r="5"/><circle cx="1260" cy="560" r="6"/><circle cx="560" cy="120" r="4"/><circle cx="940" cy="250" r="3"/><circle cx="150" cy="480" r="3"/></g>
+<g fill="#2e1065" opacity=".85">
+<circle cx="340" cy="700" r="26"/><path d="M310 900v-140q0-30 30-30t30 30v140zM366 760l70-90 14 12-60 100z"/>
+<circle cx="560" cy="720" r="24"/><path d="M532 900v-124q0-28 28-28t28 28v124zM536 776l-66-96-14 10 58 104zM584 776l66-96 14 10-58 104z"/>
+<circle cx="900" cy="710" r="26"/><path d="M870 900v-134q0-30 30-30t30 30v134zM874 768l-74-80-12 14 66 92z"/>
+<circle cx="1110" cy="725" r="23"/><path d="M1084 900v-122q0-26 26-26t26 26v122zM1132 780l60-100 14 10-54 106z"/>
+</g>
+</svg>
+<div class="txt">
+<p class="kicker">Dossier documentaire · Inde et Népal</p>
+<h1>Holi</h1>
+<p>Une fois par année, en Inde, n’importe qui peut lancer de la couleur au visage de n’importe qui. Il est interdit de s’en offusquer.</p>
+</div>
+</header>
+
+<article>
+<div class="col">
+<p class="lead">« Holi hai ! » C’est Holi ! Le cri retentit partout dans la rue, suivi d’un nuage de poudre rose, puis d’un jet d’eau teintée de vert. En quelques minutes, plus personne n’a sa couleur d’origine. Des enfants embusqués sur les balcons bombardent les passants avec des ballons remplis d’eau. Des groupes avancent de maison en maison en chantant et en jouant du tambour. Chaque personne qu’ils croisent reçoit sa poignée de poudre sur les joues.</p>
+<p>Holi est une des fêtes les plus importantes de la religion hindoue. On l’appelle la fête des couleurs, la fête du printemps ou encore la fête de l’amour. Elle se célèbre à la pleine lune du mois de Phalguna, dans le calendrier hindou, ce qui correspond généralement au mois de mars. On la fête surtout en Inde et au Népal, mais aussi au Bangladesh, au Pakistan et partout où se sont installées des familles venues de cette région du monde : dans les Antilles, à l’île Maurice, aux Fidji, en Afrique du Sud, en Europe et en Amérique du Nord.</p>
+<p class="note">Un conseil avant de continuer : ce dossier se lit comme un reportage. Prends des notes dans tes mots au fil de ta lecture, puis classe-les toi-même dans ta fiche.</p>
+</div>
+<div class="band" style="background-image:linear-gradient(135deg,#2e1065,#c026d3 50%,#f97316)"><div class="pat"></div><span class="big">2</span>
+<h2>Un démon, une tante et un bûcher</h2>
+<p>Les deux histoires que les parents racontent aux enfants.</p></div>
+<div class="col">
+<p>La fête commence la veille au soir, autour d’un grand feu. Ce bûcher rappelle une légende. Un roi démon, Hiranyakashipu, exigeait que tout le monde l’adore comme un dieu. Son propre fils, Prahlada, refusait et restait fidèle au dieu Vishnou. Furieux, le roi tenta plusieurs fois de le faire mourir. Sa sœur Holika, qui se croyait protégée du feu, s’assit avec l’enfant au milieu d’un brasier. C’est elle qui périt dans les flammes, tandis que Prahlada en sortit indemne. Vishnou vint ensuite vaincre le roi.</p>
+<p>Le nom de la fête vient de Holika. Le feu de la veille, appelé Holika Dahan, célèbre donc la victoire du bien sur le mal. Les gens se rassemblent autour, chantent et dansent.</p>
+<p>Les couleurs, elles, viennent d’une autre histoire, plus tendre. Le jeune dieu Krishna, qui avait la peau foncée, craignait que la belle Radha, au teint clair, ne veuille pas de lui. Sa mère lui suggéra en riant d’aller lui colorer le visage de la teinte qu’il voudrait. Il le fit, et ils devinrent inséparables. Depuis, on s’enduit de couleur en souvenir de leur amour.</p>
+</div>
+<div class="band" style="background-image:linear-gradient(135deg,#ec4899,#facc15 55%,#22d3ee)"><div class="pat"></div><span class="big">gulal</span>
+<h2>Le matin où tout le monde change de couleur</h2>
+<p>Poudres, pistolets à eau et pâtisseries.</p></div>
+<div class="col">
+<p>Le lendemain matin, c’est la grande bataille. On se barbouille de gulal, une poudre colorée très fine, et on s’arrose avec des pistolets à eau appelés pichkaris. Autrefois, les couleurs étaient fabriquées avec des plantes : des fleurs de palash pour l’orangé, du curcuma pour le jaune, des feuilles de margousier pour le vert, de la betterave pour le rouge. On leur prêtait même des vertus pour la santé.</p>
+<p>Aujourd’hui, on utilise souvent des colorants industriels, moins chers, et cela inquiète. Des études ont montré que certaines poudres contenaient des métaux et causaient des irritations de la peau et des yeux. Elles polluent aussi l’eau pendant quelques jours. De plus en plus de gens reviennent donc aux couleurs naturelles.</p>
+<p>En après-midi, on se lave, on met des vêtements propres et on fait la tournée de la famille et des amis. On partage des gujiyas, des chaussons frits fourrés d’une garniture sucrée, et on boit du thandai, un lait froid parfumé aux amandes et aux épices.</p>
+</div>
+<div class="band" style="background-image:linear-gradient(135deg,#6d28d9,#2e1065)"><div class="pat"></div><span class="big">होली</span>
+<h2>Un jour où les règles s’effacent</h2>
+<p>Ce que la fête permet, et qu’on ne se permet pas le reste de l’année.</p></div>
+<div class="col">
+<p>La société indienne est marquée par de fortes distinctions entre les riches et les pauvres, les jeunes et les aînés, les hommes et les femmes. Pendant Holi, ces barrières tombent pour quelques heures. Tout le monde peut colorer tout le monde, et personne n’a le droit de se fâcher. Sous la poudre, d’ailleurs, on ne reconnaît plus qui est qui.</p>
+<p>C’est aussi le moment de repartir à neuf. La tradition veut qu’on profite de Holi pour pardonner, réparer une amitié brisée, régler ses dettes et se faire de nouveaux amis. La fête marque la fin de l’hiver et le retour du printemps.</p>
+<p>Chaque région a ses coutumes. Dans la ville de Barsana, les femmes poursuivent les hommes avec de longs bâtons pendant qu’ils se protègent derrière des boucliers, dans un grand éclat de rire général. À Vrindavan, où Krishna aurait grandi, les célébrations durent seize jours. Les sikhs, eux, tiennent juste après Holi un festival de trois jours consacré aux arts martiaux, avec des combats simulés et des démonstrations à cheval. Holi a aussi inspiré, en Occident, des courses et des festivals de couleurs. On y garde la poudre, mais pas toujours le sens de la fête.</p>
+</div>
+</article>
+
+<section class="dark" id="photos"><div class="wide">
+<p class="kicker" style="color:var(--gold)">Banque de photos</p>
+<h2>Des images pour ta présentation</h2>
+<p id="murmsg">Les photos libres de droits s’affichent ici quand la page est ouverte à partir du site de la classe. Si tu ne vois rien, utilise les banques ci-dessous.</p>
+<div id="mur"></div>
+<div class="grid">
+<a class="tile" href="https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&type=image&search=Holi+festival+colours"><b>Wikimedia Commons</b><span>Des milliers de photos libres de droits, avec auteur et licence.</span><i>Ouvrir</i></a>
+<a class="tile" href="https://unsplash.com/s/photos/Holi%20festival%20colours"><b>Unsplash</b><span>Photos gratuites de photographes du monde entier.</span><i>Ouvrir</i></a>
+<a class="tile" href="https://www.pexels.com/search/Holi%20festival%20colours/"><b>Pexels</b><span>Photos et courtes vidéos gratuites.</span><i>Ouvrir</i></a>
+</div>
+<p class="how">Pour enregistrer une photo : clique dessus, ouvre la page de la photo, puis choisis « Télécharger ». Dans PowerPoint : Insertion, Images, Cet appareil. Écris le nom de l’auteur et la licence sous la photo, tels qu’ils sont affichés.</p>
+
+<h2 id="videos" style="margin-top:64px">À regarder</h2>
+<p>Plusieurs vidéos sont en anglais ou dans la langue du pays. Observe surtout les images.</p>
+<div class="grid">
+<a class="tile" href="https://www.youtube.com/results?search_query=Holi+festival+India+street+celebration"><b>Holi dans les rues</b><span>La bataille de couleurs du matin.</span><i>Regarder</i></a>
+<a class="tile" href="https://www.youtube.com/results?search_query=Lathmar+Holi+Barsana"><b>Le Holi de Barsana</b><span>Les bâtons contre les boucliers.</span><i>Regarder</i></a>
+<a class="tile" href="https://www.youtube.com/results?search_query=Holi+f%C3%AAte+des+couleurs+Inde+reportage"><b>Holi expliqué</b><span>Reportages en français.</span><i>Regarder</i></a>
+</div>
+</div></section>
+
+<section id="sources"><div class="col">
+<p class="kicker" style="color:var(--accent)">Sources</p>
+<h2>D’où viennent les informations</h2>
+<p style="font-size:16px;color:var(--soft)">Pages consultées le 8 décembre 2026. Les photos viennent de Wikimedia Commons; l’auteur et la licence sont indiqués sous chacune.</p>
+<ol>
+<li>Wikipédia, « Holi ». <a href="https://en.wikipedia.org/wiki/Holi">en.wikipedia.org</a></li>
+<li>Encyclopædia Britannica, « Holi ». <a href="https://www.britannica.com/topic/Holi">britannica.com</a></li>
+</ol>
+</div></section>
+
+<div id="box" role="dialog" aria-label="Photo agrandie"><button type="button" id="boxx">Fermer</button><img alt=""><p></p></div>
+
+<script>
+(function(){
+var ARTICLES=[["en", "Holi"], ["fr", "Holi"], ["en", "Lathmar Holi"], ["hi", "होली"]];
+var EXCL=/logo|icon|flag|map|coat|symbol|commons|wiki|stub|ambox|portal|padlock|oojs|question|edit-|increase|decrease|steady|loudspeaker|sound|pictogram|blank|locator|diagram|poster/i;
+var seen={},list=[];
+function strip(h){var d=document.createElement('div');d.innerHTML=h||'';var t=(d.textContent||'').replace(/\s+/g,' ').trim();return t.length>70?t.slice(0,67)+'...':t}
+function get(a){
+ var u='https://'+a[0]+'.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&generator=images&gimlimit=60&titles='+encodeURIComponent(a[1])+'&prop=imageinfo&iiprop=url%7Cmime%7Csize%7Cextmetadata&iiurlwidth=1280&iiextmetadatafilter=Artist%7CLicenseShortName';
+ return fetch(u).then(function(r){return r.json()}).then(function(j){
+  var p=(j.query&&j.query.pages)||{};
+  Object.keys(p).forEach(function(k){
+   var pg=p[k],ii=pg.imageinfo&&pg.imageinfo[0];
+   if(!ii||pg.imagerepository!=='shared'||ii.mime!=='image/jpeg'||ii.width<700||EXCL.test(pg.title)||seen[pg.title])return;
+   seen[pg.title]=1;var m=ii.extmetadata||{};
+   list.push({t:pg.title.replace(/^[^:]+:/,'').replace(/\.[a-z]+$/i,''),src:ii.thumburl||ii.url,page:ii.descriptionurl,w:ii.width,h:ii.height,
+    by:strip(m.Artist&&m.Artist.value)||'auteur indiqué sur la page',lic:strip(m.LicenseShortName&&m.LicenseShortName.value)||'licence indiquée sur la page'});
+  });
+ }).catch(function(){});
+}
+function show(){
+ if(!list.length)return;
+ document.getElementById('murmsg').textContent='Clique sur une photo pour l’agrandir. Toutes viennent de Wikimedia Commons et peuvent être réutilisées si tu indiques l’auteur et la licence.';
+ var wide=list.filter(function(x){return x.w>=1100&&x.w>x.h*1.25});
+ var bands=document.querySelectorAll('.band');
+ for(var i=0;i<bands.length&&i<wide.length;i++){(function(b,x){
+  var im=new Image();im.onload=function(){
+   b.style.backgroundImage='linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.62)),url("'+x.src+'")';b.classList.add('ph');
+   var c=document.createElement('p');c.className='cred';c.innerHTML='Photo : '+x.by.replace(/</g,'&lt;')+', '+x.lic.replace(/</g,'&lt;')+', <a href="'+x.page+'">Wikimedia Commons</a>';b.appendChild(c);
+  };im.src=x.src;})(bands[i],wide[i]);}
+ var mur=document.getElementById('mur');
+ list.slice(0,18).forEach(function(x){
+  var b=document.createElement('button');b.type='button';
+  var im=document.createElement('img');im.loading='lazy';im.alt=x.t;im.src=x.src;im.onerror=function(){b.remove()};
+  var s=document.createElement('small');s.textContent=x.by+' · '+x.lic;
+  b.appendChild(im);b.appendChild(s);
+  b.onclick=function(){var bx=document.getElementById('box');bx.querySelector('img').src=x.src;bx.querySelector('img').alt=x.t;
+   bx.querySelector('p').innerHTML=x.t.replace(/</g,'&lt;')+'<br>Photo : '+x.by.replace(/</g,'&lt;')+' · '+x.lic.replace(/</g,'&lt;')+'<br><a href="'+x.page+'">Ouvrir la page de la photo pour la télécharger</a>';bx.classList.add('on')};
+  mur.appendChild(b);
+ });
+}
+var bx=document.getElementById('box');
+function close(){bx.classList.remove('on')}
+bx.addEventListener('click',function(e){if(e.target===bx||e.target.id==='boxx')close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+try{Promise.all(ARTICLES.map(get)).then(show)}catch(e){}
+})();
+</script>
+</body>
+</html>
