@@ -116,6 +116,7 @@ const C=[
  {k:"temps",n:"Respect du temps",s:"environ 5 minutes",max:2,l:[[[2],"Temps respecté."],[[1.5],"Un peu trop long ou trop court, sans nuire à la présentation."],[[1],"Écart important qui nuit à la présentation."],[[0],"Écart beaucoup trop important."]]}
 ];
 const FETES=["Saint-Patrick","Fête des fantômes affamés","Carnaval de Rio","Fête des morts","La Tomatina","Hanami","Fallas de Valence","Burning Man","Thanksgiving","Cinco de Mayo","Fête de la boue de Boryeong","Holi","Garma Festival","Fiestas Agostinas"];
+const SEED=[["5-42","Saint-Patrick"],["5-42","Garma Festival"],["5-42","Fête des fantômes affamés"],["5-42","Carnaval de Rio"],["5-42","Fête des morts"],["5-42","La Tomatina"],["5-42","Hanami"],["5-42","Fallas de Valence"],["5-42","Fiestas Agostinas"],["5-42","Burning Man"],["5-39","Thanksgiving"],["5-39","Fête des morts"],["5-39","Carnaval de Rio"],["5-39","Cinco de Mayo"],["5-39","Fête de la boue de Boryeong"],["5-39","Holi"]];
 const KEY="grille-oral-fete-v1",$=s=>document.querySelector(s),fr=n=>String(n).replace(".",",");
 const blank=()=>({groupe:"",fete:"",membres:"",duree:"",question:"",comm:"",s:{},yn:{}});
 let st={teams:[blank()],cur:0};
@@ -124,6 +125,9 @@ function load(d){try{const x=d&&d.teams?d:JSON.parse(localStorage.getItem(KEY)||
   const vide=t=>!t.groupe&&!t.fete&&!t.membres&&!t.duree&&!t.question&&!t.comm&&!Object.keys(t.s||{}).length&&!Object.values(t.yn||{}).some(Boolean);
   st.teams=st.teams.filter(t=>!vide(t));
   FETES.forEach(f=>{if(!has.has(f.toLowerCase()))st.teams.push(Object.assign(blank(),{fete:f}))});st.seed1=1;st.cur=0}
+ if(!st.seed2){const touche=t=>t.membres||t.duree||t.question||t.comm||Object.keys(t.s||{}).length||Object.values(t.yn||{}).some(Boolean);
+  const keep=st.teams.filter(touche);
+  st.teams=keep.concat(SEED.filter(([g,f])=>!keep.some(t=>t.groupe===g&&t.fete===f)).map(([g,f])=>Object.assign(blank(),{groupe:g,fete:f})));st.seed2=1;st.cur=0}
  st.cur=Math.min(st.cur||0,st.teams.length-1)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 const T=()=>st.teams[st.cur];
