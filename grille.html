@@ -123,6 +123,7 @@ const C=[
 ];
 const FETES=["Saint-Patrick","Fête des fantômes affamés","Carnaval de Rio","Fête des morts","La Tomatina","Hanami","Fallas de Valence","Burning Man","Thanksgiving","Cinco de Mayo","Fête de la boue de Boryeong","Holi","Garma Festival","Fiestas Agostinas"];
 const SEED=[["5-42","Saint-Patrick"],["5-42","Garma Festival"],["5-42","Fête des fantômes affamés"],["5-42","Carnaval de Rio"],["5-42","Fête des morts"],["5-42","La Tomatina"],["5-42","Hanami"],["5-42","Fallas de Valence"],["5-42","Fiestas Agostinas"],["5-42","Burning Man"],["5-39","Thanksgiving"],["5-39","Fête des morts"],["5-39","Carnaval de Rio"],["5-39","Cinco de Mayo"],["5-39","Fête de la boue de Boryeong"],["5-39","Holi"]];
+const ORDRE=[["Carnaval de Rio",1],["La Tomatina",2],["Fiestas Agostinas",3],["Garma Festival",5],["Fête des fantômes affamés",6]];
 const KEY="grille-oral-fete-v1",$=s=>document.querySelector(s),fr=n=>String(n).replace(".",",");
 const blank=()=>({groupe:"",fete:"",membres:"",duree:"",question:"",comm:"",s:{},yn:{}});
 let st={teams:[blank()],cur:0};
@@ -134,6 +135,7 @@ function load(d){try{const x=d&&d.teams?d:JSON.parse(localStorage.getItem(KEY)||
  if(!st.seed2){const touche=t=>t.membres||t.duree||t.question||t.comm||Object.keys(t.s||{}).length||Object.values(t.yn||{}).some(Boolean);
   const keep=st.teams.filter(touche);
   st.teams=keep.concat(SEED.filter(([g,f])=>!keep.some(t=>t.groupe===g&&t.fete===f)).map(([g,f])=>Object.assign(blank(),{groupe:g,fete:f})));st.seed2=1;st.cur=0}
+ if(!st.seed3){if(!st.teams.some(t=>t.groupe==="5-42"&&t.tire)){ORDRE.forEach(([f,n])=>{const t=st.teams.find(x=>x.groupe==="5-42"&&x.fete===f);if(t)t.tire=n});const i=st.teams.findIndex(x=>x.groupe==="5-42"&&x.tire===1);if(i>=0)st.cur=i}st.seed3=1}
  st.cur=Math.min(st.cur||0,st.teams.length-1)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 const T=()=>st.teams[st.cur];
@@ -157,7 +159,7 @@ function start(d){load(d);draw();window.claude?.hot?.snapshot?.(()=>st)}
 document.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;const t=T();
  if(b.dataset.c){const v=+b.dataset.v;if(t.s[b.dataset.c]===v)delete t.s[b.dataset.c];else t.s[b.dataset.c]=v;draw()}
- else if(b.dataset.tg){const g=b.dataset.tg,r=st.teams.filter(x=>x.groupe===g&&!x.tire);if(r.length){const x=r[Math.floor(Math.random()*r.length)];x.tire=st.teams.filter(y=>y.groupe===g&&y.tire).length+1;st.cur=st.teams.indexOf(x);draw();$("#tres").textContent=(x.tire===1?"1re":x.tire+"e")+" équipe du "+g+" : "+name(x,st.cur)+(x.membres?" ("+x.membres+")":"")}}
+ else if(b.dataset.tg){const g=b.dataset.tg,r=st.teams.filter(x=>x.groupe===g&&!x.tire);if(r.length){const x=r[Math.floor(Math.random()*r.length)];{const u=new Set(st.teams.filter(y=>y.groupe===g&&y.tire).map(y=>y.tire));let n=1;while(u.has(n))n++;x.tire=n};st.cur=st.teams.indexOf(x);draw();$("#tres").textContent=(x.tire===1?"1re":x.tire+"e")+" équipe du "+g+" : "+name(x,st.cur)+(x.membres?" ("+x.membres+")":"")}}
  else if(b.id==="treset"){if(b.dataset.sure){st.teams.forEach(x=>delete x.tire);delete b.dataset.sure;b.textContent="Recommencer le tirage";$("#tres").textContent="";draw()}else{b.dataset.sure=1;b.textContent="Cliquer encore pour confirmer"}}
  else if(b.dataset.i){st.cur=+b.dataset.i;draw();scrollTo({top:0})}
  else if(b.id==="add"){st.teams.push(Object.assign(blank(),{groupe:t.groupe}));st.cur=st.teams.length-1;draw();scrollTo({top:0})}
