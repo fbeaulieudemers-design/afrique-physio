@@ -29,7 +29,13 @@ textarea{resize:vertical;min-height:64px}
 .tab{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:14px}
 .tab.on{background:var(--sel);color:var(--selink);border-color:var(--sel);font-weight:bold}
 .tab.add{border-style:dashed}
+.tab.passe{opacity:.6}
+.tirage{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;margin-bottom:14px}
+.tirage b{margin-right:6px}
+#tg{display:contents}
+#tres{flex-basis:100%;font-size:20px;font-weight:bold;min-height:26px}
 </style>
+<div class="tirage"><b>Ordre de présentation</b><span id="tg"></span><button class="act" id="treset" type="button">Recommencer le tirage</button><div id="tres"></div></div>
 <div class="tabs" id="tabs"></div>
 
 <style>
@@ -137,7 +143,9 @@ function name(t,i){return (t.fete||("Équipe "+(i+1)))}
 function esc(s){return String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]))}
 function draw(){
  const t=T();
- $("#tabs").innerHTML=st.teams.map((x,i)=>`<button type="button" class="tab${i===st.cur?" on":""}" data-i="${i}">${x.groupe?esc(x.groupe)+" · ":""}${esc(name(x,i))} ·${fr(total(x))}/28</button>`).join("")+`<button type="button" class="tab add" id="add">+ Ajouter une équipe</button>`;
+ $("#tabs").innerHTML=st.teams.map((x,i)=>`<button type="button" class="tab${i===st.cur?" on":""}${x.tire&&i!==st.cur?" passe":""}" data-i="${i}">${x.tire?x.tire+". ":""}${x.groupe?esc(x.groupe)+" · ":""}${esc(name(x,i))} ·${fr(total(x))}/28</button>`).join("")+`<button type="button" class="tab add" id="add">+ Ajouter une équipe</button>`;
+ const gs=[...new Set(st.teams.map(x=>x.groupe).filter(Boolean))];
+ $("#tg").innerHTML=gs.map(g=>{const r=st.teams.filter(x=>x.groupe===g&&!x.tire).length;return `<button type="button" class="act" data-tg="${esc(g)}"${r?"":" disabled"}>Tirer une équipe du ${esc(g)} (${r} restante${r>1?"s":""})</button>`}).join("");
  document.querySelectorAll("[data-k]").forEach(e=>{if(document.activeElement!==e)e.value=t[e.dataset.k]||""});
  $("#crits").innerHTML=C.map(c=>{const v=t.s[c.k];return `<div class="crit"><div class="cn">${c.n}${c.s?`<small>${c.s}</small>`:""}</div><div>`+c.l.map(([p,d])=>`<div class="lv${p.includes(v)?" hit":""}"><div class="pts">${p.map(n=>`<button type="button" class="b${v===n?" on":""}" data-c="${c.k}" data-v="${n}" aria-pressed="${v===n}">${fr(n)}</button>`).join("")}</div><div>${d}</div></div>`).join("")+`</div><div class="sc">${v===undefined?"–":fr(v)}<span class="mx">/ ${c.max}</span></div></div>`}).join("");
  $("#total").textContent=fr(total(t));
@@ -149,12 +157,15 @@ function start(d){load(d);draw();window.claude?.hot?.snapshot?.(()=>st)}
 document.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;const t=T();
  if(b.dataset.c){const v=+b.dataset.v;if(t.s[b.dataset.c]===v)delete t.s[b.dataset.c];else t.s[b.dataset.c]=v;draw()}
+ else if(b.dataset.tg){const g=b.dataset.tg,r=st.teams.filter(x=>x.groupe===g&&!x.tire);if(r.length){const x=r[Math.floor(Math.random()*r.length)];x.tire=st.teams.filter(y=>y.groupe===g&&y.tire).length+1;st.cur=st.teams.indexOf(x);draw();$("#tres").textContent=(x.tire===1?"1re":x.tire+"e")+" équipe du "+g+" : "+name(x,st.cur)+(x.membres?" ("+x.membres+")":"")}}
+ else if(b.id==="treset"){if(b.dataset.sure){st.teams.forEach(x=>delete x.tire);delete b.dataset.sure;b.textContent="Recommencer le tirage";$("#tres").textContent="";draw()}else{b.dataset.sure=1;b.textContent="Cliquer encore pour confirmer"}}
  else if(b.dataset.i){st.cur=+b.dataset.i;draw();scrollTo({top:0})}
  else if(b.id==="add"){st.teams.push(Object.assign(blank(),{groupe:t.groupe}));st.cur=st.teams.length-1;draw();scrollTo({top:0})}
  else if(b.parentElement.dataset.yn){const k=b.parentElement.dataset.yn;t.yn[k]=t.yn[k]===b.textContent?undefined:b.textContent;draw()}
  else if(b.id==="del"){if(b.dataset.sure){if(st.teams.length>1)st.teams.splice(st.cur,1);else st.teams=[blank()];st.cur=Math.max(0,st.cur-1);delete b.dataset.sure;b.textContent="Supprimer cette équipe";draw()}else{b.dataset.sure=1;b.textContent="Cliquer encore pour confirmer"}}
  else if(b.id==="copy"){const rows=[["Groupe","Fête","Membres",...C.map(c=>c.n+" /"+c.max),"Total /28","Durée","Question reçue","Lecture","Teams","Fiche","Commentaires"],...st.teams.map((x,i)=>[x.groupe,name(x,i),x.membres,...C.map(c=>x.s[c.k]===undefined?"":fr(x.s[c.k])),fr(total(x)),x.duree,x.question,x.yn.lecture||"",x.yn.teams||"",x.yn.fiche||"",x.comm.replace(/\s+/g," ")])];
   navigator.clipboard.writeText(rows.map(r=>r.join("\t")).join("\n")).then(()=>$("#msg").textContent="Tableau copié.",()=>$("#msg").textContent="Copie refusée par le navigateur. Sélectionne le tableau à la main.")}
+ if(b.id!=="treset"){const d=$("#treset");if(d.dataset.sure){delete d.dataset.sure;d.textContent="Recommencer le tirage"}}
  if(b.id!=="del"){const d=$("#del");if(d.dataset.sure){delete d.dataset.sure;d.textContent="Supprimer cette équipe"}}
 });
 document.addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;T()[k]=e.target.value;draw()});
