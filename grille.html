@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grille d'évaluation · Oral fête traditionnelle</title>
+<meta name="claude:search" content="Grille d'évaluation interactive pour des présentations orales sur une fête traditionnelle. On clique sur les pastilles de points de cinq critères pour noter chaque équipe sur 28, on écrit le groupe, la fête, les membres et des commentaires, puis on copie un tableau récapitulatif. Rubrique de correction à pastilles cliquables, une fiche par équipe.">
+<style>
+:root{--bg:#f4f4f2;--card:#fff;--ink:#000;--mut:#555;--line:#c9c9c9;--sel:#1d4ed8;--selink:#fff;--soft:#e8eefc;--head:#ececec}
+@media (prefers-color-scheme:dark){:root{--bg:#16171a;--card:#202226;--ink:#f2f2f2;--mut:#aab;--line:#474a52;--sel:#7aa2ff;--selink:#0b1020;--soft:#27324d;--head:#2b2e34}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Arial,Helvetica,sans-serif}
+main{max-width:980px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:22px 0 8px}
+.sub{color:var(--mut);margin:0 0 14px;font-size:14px}
+button{font:inherit;color:inherit;cursor:pointer}
+input,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:100%}
+textarea{resize:vertical;min-height:64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Grille d'évaluation · Oral fête traditionnelle</h1>
+<p class="sub">Clique sur une pastille pour accorder les points. Clique de nouveau pour l'enlever. Le total sur 28 se calcule tout seul.</p>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tab{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:14px}
+.tab.on{background:var(--sel);color:var(--selink);border-color:var(--sel);font-weight:bold}
+.tab.add{border-style:dashed}
+</style>
+<div class="tabs" id="tabs"></div>
+
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.idg{display:grid;grid-template-columns:110px 1fr 1.4fr 110px;gap:10px}
+.idg label{font-size:13px;font-weight:bold;display:block;margin-bottom:4px}
+@media (max-width:700px){.idg{grid-template-columns:1fr 1fr}}
+</style>
+<div class="card">
+ <div class="idg">
+  <div><label for="f-groupe">Groupe</label><input id="f-groupe" data-k="groupe" placeholder="5-42"></div>
+  <div><label for="f-fete">Fête présentée</label><input id="f-fete" data-k="fete"></div>
+  <div><label for="f-membres">Membres de l'équipe</label><input id="f-membres" data-k="membres"></div>
+  <div><label for="f-duree">Durée (min)</label><input id="f-duree" data-k="duree" inputmode="decimal"></div>
+ </div>
+</div>
+
+<h2>Critères</h2>
+<style>
+.crit{display:grid;grid-template-columns:210px 1fr 90px;border:1px solid var(--line);border-top:0;background:var(--card)}
+.crit:first-of-type{border-top:1px solid var(--line);border-radius:10px 10px 0 0}
+.crit>div{padding:12px}
+.cn{font-weight:bold;border-right:1px solid var(--line)}
+.cn small{display:block;font-weight:normal;color:var(--mut);margin-top:2px}
+.lv{display:flex;gap:10px;align-items:center;padding:4px 6px;border-radius:8px}
+.lv.hit{background:var(--soft)}
+.pts{flex:0 0 232px;display:flex;gap:5px;flex-wrap:wrap}
+.b{min-width:36px;height:34px;border-radius:17px;border:1.5px solid var(--mut);background:transparent;font-weight:bold;padding:0 8px}
+.b:hover{border-color:var(--sel)}
+.b.on{background:var(--sel);border-color:var(--sel);color:var(--selink)}
+.sc{border-left:1px solid var(--line);display:flex;align-items:center;justify-content:flex-end;font-weight:bold;font-size:22px;white-space:nowrap}
+.sc .mx{font-size:15px;color:var(--mut);margin-left:4px}
+.tot{display:flex;justify-content:space-between;align-items:center;background:var(--head);border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;padding:12px;font-weight:bold;font-size:22px}
+@media (max-width:760px){.crit{grid-template-columns:1fr}.cn{border-right:0;padding-bottom:0!important}.sc{border-left:0;padding-top:0!important}.pts{flex-basis:150px}}
+</style>
+<div id="crits"></div>
+<div class="tot"><span>Total</span><span><span id="total">0</span> <span style="font-size:16px">/ 28</span></span></div>
+
+<h2>Notes</h2>
+<style>
+.ng{display:grid;grid-template-columns:230px 1fr;gap:10px 12px;align-items:center}
+.ng>label{font-weight:bold}
+.yn{display:flex;gap:6px}
+.yn button{border:1.5px solid var(--mut);background:transparent;border-radius:8px;padding:6px 14px}
+.yn button.on{background:var(--sel);border-color:var(--sel);color:var(--selink);font-weight:bold}
+@media (max-width:700px){.ng{grid-template-columns:1fr}}
+</style>
+<div class="card"><div class="ng">
+ <label for="f-question">Question reçue</label><input id="f-question" data-k="question">
+ <label>Lecture du texte (non permise)</label><div class="yn" data-yn="lecture"><button type="button">Oui</button><button type="button">Non</button></div>
+ <label>Support remis sur Teams</label><div class="yn" data-yn="teams"><button type="button">Oui</button><button type="button">Non</button></div>
+ <label>Fiche descriptive remise</label><div class="yn" data-yn="fiche"><button type="button">Oui</button><button type="button">Non</button></div>
+ <label for="f-comm">Commentaires</label><textarea id="f-comm" data-k="comm"></textarea>
+</div></div>
+
+<style>
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.act{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 14px}
+.act.danger{color:#b42318}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:14px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+th{background:var(--head)}td.n,th.n{text-align:right}
+.scroll{overflow-x:auto}
+#msg{font-size:14px;color:var(--mut);align-self:center}
+</style>
+<div class="row">
+ <button class="act danger" id="del" type="button">Supprimer cette équipe</button>
+</div>
+
+<h2>Récapitulatif des équipes</h2>
+<div class="scroll"><table id="recap"></table></div>
+<div class="row">
+ <button class="act" id="copy" type="button">Copier le tableau</button><span id="msg"></span>
+</div>
+<p class="sub" style="margin-top:8px">Le tableau copié se colle directement dans Excel ou dans un courriel. Les notes sont gardées dans ce navigateur seulement.</p>
+</main>
+
+<script>
+const C=[
+ {k:"rech",n:"Qualité de la recherche",max:15,l:[[[15,14,13],"Informations riches, précises et rigoureuses. Travail approfondi."],[[12,11,10],"Bonne maîtrise du sujet. Éléments importants présents, exemples intéressants."],[[9,8,7,6],"Informations de base, parfois superficielles ou incomplètes."],[[5,4,3,2,1,0],"Recherche insuffisante ou nombreuses erreurs factuelles."]]},
+ {k:"visu",n:"Créativité du support visuel",max:5,l:[[[5],"Très soigné, original, épuré, bien structuré. Soutient la présentation."],[[4],"Clair et pertinent, mais à peaufiner."],[[3,2],"Fonctionnel, mais peu original ou trop de texte."],[[1,0],"Négligé, illisible ou absent."]]},
+ {k:"rep",n:"Réponse à la question reçue",max:3,l:[[[3],"Claire et précise. Excellente compréhension du sujet."],[[2],"Adéquate, peu ou pas d'hésitation."],[[1],"Hésitante ou partielle. Répète des éléments de la présentation."],[[0],"Incapable de répondre."]]},
+ {k:"part",n:"Participation de tous les membres",max:3,l:[[[3],"Tous les membres participent."],[[2],"Participation inégale."],[[1],"Participation très inégale."],[[0],"Un seul membre participe ou équipe absente."]]},
+ {k:"temps",n:"Respect du temps",s:"environ 5 minutes",max:2,l:[[[2],"Temps respecté."],[[1.5],"Un peu trop long ou trop court, sans nuire à la présentation."],[[1],"Écart important qui nuit à la présentation."],[[0],"Écart beaucoup trop important."]]}
+];
+const FETES=["Saint-Patrick","Fête des fantômes affamés","Carnaval de Rio","Fête des morts","La Tomatina","Hanami","Fallas de Valence","Burning Man","Thanksgiving","Cinco de Mayo","Fête de la boue de Boryeong","Holi","Garma Festival","Fiestas Agostinas"];
+const KEY="grille-oral-fete-v1",$=s=>document.querySelector(s),fr=n=>String(n).replace(".",",");
+const blank=()=>({groupe:"",fete:"",membres:"",duree:"",question:"",comm:"",s:{},yn:{}});
+let st={teams:[blank()],cur:0};
+function load(d){try{const x=d&&d.teams?d:JSON.parse(localStorage.getItem(KEY)||"null");if(x&&x.teams&&x.teams.length)st=x}catch(e){}
+ if(!st.seed1){const has=new Set(st.teams.map(t=>(t.fete||"").trim().toLowerCase()));
+  const vide=t=>!t.groupe&&!t.fete&&!t.membres&&!t.duree&&!t.question&&!t.comm&&!Object.keys(t.s||{}).length&&!Object.values(t.yn||{}).some(Boolean);
+  st.teams=st.teams.filter(t=>!vide(t));
+  FETES.forEach(f=>{if(!has.has(f.toLowerCase()))st.teams.push(Object.assign(blank(),{fete:f}))});st.seed1=1;st.cur=0}
+ st.cur=Math.min(st.cur||0,st.teams.length-1)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+const T=()=>st.teams[st.cur];
+const total=t=>C.reduce((a,c)=>a+(t.s[c.k]??0),0);
+const done=t=>C.every(c=>t.s[c.k]!==undefined);
+function name(t,i){return (t.fete||("Équipe "+(i+1)))}
+function esc(s){return String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]))}
+function draw(){
+ const t=T();
+ $("#tabs").innerHTML=st.teams.map((x,i)=>`<button type="button" class="tab${i===st.cur?" on":""}" data-i="${i}">${x.groupe?esc(x.groupe)+" · ":""}${esc(name(x,i))} ·${fr(total(x))}/28</button>`).join("")+`<button type="button" class="tab add" id="add">+ Ajouter une équipe</button>`;
+ document.querySelectorAll("[data-k]").forEach(e=>{if(document.activeElement!==e)e.value=t[e.dataset.k]||""});
+ $("#crits").innerHTML=C.map(c=>{const v=t.s[c.k];return `<div class="crit"><div class="cn">${c.n}${c.s?`<small>${c.s}</small>`:""}</div><div>`+c.l.map(([p,d])=>`<div class="lv${p.includes(v)?" hit":""}"><div class="pts">${p.map(n=>`<button type="button" class="b${v===n?" on":""}" data-c="${c.k}" data-v="${n}" aria-pressed="${v===n}">${fr(n)}</button>`).join("")}</div><div>${d}</div></div>`).join("")+`</div><div class="sc">${v===undefined?"–":fr(v)}<span class="mx">/ ${c.max}</span></div></div>`}).join("");
+ $("#total").textContent=fr(total(t));
+ document.querySelectorAll("[data-yn]").forEach(g=>{const v=t.yn[g.dataset.yn];[...g.children].forEach(b=>b.classList.toggle("on",b.textContent===v))});
+ $("#recap").innerHTML=`<tr><th>Groupe</th><th>Fête</th><th>Membres</th>${C.map(c=>`<th class="n">${c.n.split(" ")[0]} /${c.max}</th>`).join("")}<th class="n">Total /28</th></tr>`+st.teams.map((x,i)=>`<tr><td>${esc(x.groupe)}</td><td>${esc(name(x,i))}</td><td>${esc(x.membres)}</td>${C.map(c=>`<td class="n">${x.s[c.k]===undefined?"":fr(x.s[c.k])}</td>`).join("")}<td class="n"><b>${done(x)?fr(total(x)):fr(total(x))+" (incomplet)"}</b></td></tr>`).join("");
+ save();
+}
+function start(d){load(d);draw();window.claude?.hot?.snapshot?.(()=>st)}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;const t=T();
+ if(b.dataset.c){const v=+b.dataset.v;if(t.s[b.dataset.c]===v)delete t.s[b.dataset.c];else t.s[b.dataset.c]=v;draw()}
+ else if(b.dataset.i){st.cur=+b.dataset.i;draw();scrollTo({top:0})}
+ else if(b.id==="add"){st.teams.push(Object.assign(blank(),{groupe:t.groupe}));st.cur=st.teams.length-1;draw();scrollTo({top:0})}
+ else if(b.parentElement.dataset.yn){const k=b.parentElement.dataset.yn;t.yn[k]=t.yn[k]===b.textContent?undefined:b.textContent;draw()}
+ else if(b.id==="del"){if(b.dataset.sure){if(st.teams.length>1)st.teams.splice(st.cur,1);else st.teams=[blank()];st.cur=Math.max(0,st.cur-1);delete b.dataset.sure;b.textContent="Supprimer cette équipe";draw()}else{b.dataset.sure=1;b.textContent="Cliquer encore pour confirmer"}}
+ else if(b.id==="copy"){const rows=[["Groupe","Fête","Membres",...C.map(c=>c.n+" /"+c.max),"Total /28","Durée","Question reçue","Lecture","Teams","Fiche","Commentaires"],...st.teams.map((x,i)=>[x.groupe,name(x,i),x.membres,...C.map(c=>x.s[c.k]===undefined?"":fr(x.s[c.k])),fr(total(x)),x.duree,x.question,x.yn.lecture||"",x.yn.teams||"",x.yn.fiche||"",x.comm.replace(/\s+/g," ")])];
+  navigator.clipboard.writeText(rows.map(r=>r.join("\t")).join("\n")).then(()=>$("#msg").textContent="Tableau copié.",()=>$("#msg").textContent="Copie refusée par le navigateur. Sélectionne le tableau à la main.")}
+ if(b.id!=="del"){const d=$("#del");if(d.dataset.sure){delete d.dataset.sure;d.textContent="Supprimer cette équipe"}}
+});
+document.addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;T()[k]=e.target.value;draw()});
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>
